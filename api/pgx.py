@@ -332,3 +332,148 @@ async def pgx_variants() -> dict:
             for rule in PGX_RULES
         ],
     }
+
+
+# ── /pgx/india_panel — IndoPGx flagship endpoint (PRD v2 Product 1) ──────────
+
+# Ayurvedic / IMPPAT phytochemicals that modulate human CYP enzymes.
+# Curated from published Phase 1 PK literature — used for herb-drug
+# interaction warnings layered on top of CPIC variant alerts.
+AYURVEDIC_CYP_OVERLAY: list[dict] = [
+    {"phytochemical": "Curcumin",     "source_herb": "Curcuma longa (Haridra)",
+     "cyp": "CYP3A4", "effect": "inhibitor", "evidence": "Clinical PK",
+     "interaction": "Raises tacrolimus, atorvastatin, midazolam exposure"},
+    {"phytochemical": "Curcumin",     "source_herb": "Curcuma longa (Haridra)",
+     "cyp": "CYP2C9", "effect": "inhibitor", "evidence": "In vitro + clinical",
+     "interaction": "Potentiates warfarin INR; flag with CYP2C9*2/*3 carriers"},
+    {"phytochemical": "Piperine",     "source_herb": "Piper nigrum (Marich)",
+     "cyp": "CYP3A4", "effect": "inhibitor", "evidence": "Clinical PK",
+     "interaction": "Doubles propranolol AUC; common bioavailability enhancer in Ayurvedic prep"},
+    {"phytochemical": "Piperine",     "source_herb": "Piper nigrum (Marich)",
+     "cyp": "CYP1A2", "effect": "inhibitor", "evidence": "Clinical",
+     "interaction": "Raises theophylline, caffeine clearance"},
+    {"phytochemical": "Berberine",    "source_herb": "Berberis aristata / Tinospora",
+     "cyp": "CYP3A4", "effect": "inhibitor", "evidence": "Clinical PK",
+     "interaction": "Reduces cyclosporine clearance; flag transplant patients"},
+    {"phytochemical": "Berberine",    "source_herb": "Berberis aristata / Tinospora",
+     "cyp": "CYP2D6", "effect": "inhibitor", "evidence": "In vitro",
+     "interaction": "Additive with CYP2D6*4/*10 — codeine/tramadol underanalgesia"},
+    {"phytochemical": "Withaferin A", "source_herb": "Withania somnifera (Ashwagandha)",
+     "cyp": "CYP3A4", "effect": "mild inhibitor", "evidence": "In vitro",
+     "interaction": "Modest; clinical impact unclear — caution with narrow-TI 3A4 substrates"},
+    {"phytochemical": "Glycyrrhizin", "source_herb": "Glycyrrhiza glabra (Yashtimadhu)",
+     "cyp": "CYP3A4", "effect": "inducer", "evidence": "Animal + case reports",
+     "interaction": "Lowers tacrolimus, statin levels; potassium loss separately"},
+    {"phytochemical": "Bacoside A",   "source_herb": "Bacopa monnieri (Brahmi)",
+     "cyp": "CYP3A4", "effect": "modulator", "evidence": "Animal",
+     "interaction": "Limited human data; flag for chronic high-dose use"},
+    {"phytochemical": "Andrographolide","source_herb": "Andrographis paniculata (Kalmegh)",
+     "cyp": "CYP1A2", "effect": "inducer", "evidence": "In vitro",
+     "interaction": "May lower theophylline/clozapine exposure"},
+    {"phytochemical": "Guggulsterone","source_herb": "Commiphora wightii (Guggul)",
+     "cyp": "CYP3A4", "effect": "inducer", "evidence": "Clinical (propranolol PK)",
+     "interaction": "Reduces propranolol and diltiazem exposure"},
+    {"phytochemical": "Quercetin",    "source_herb": "Allium cepa / Capparis (Kanphata)",
+     "cyp": "CYP3A4", "effect": "inhibitor", "evidence": "Clinical PK",
+     "interaction": "Raises cyclosporine AUC; flag with concomitant immunosuppressants"},
+]
+
+
+def _cpic_level(rule: dict) -> str:
+    sev = rule.get("severity", "INFO")
+    rsid = rule.get("variant", "")
+    # CPIC Level 1A — strongest actionable evidence
+    level_1a = {
+        "rs4244285", "rs1057910", "rs9923231", "rs1799853", "rs12248560",
+        "rs776746", "rs3892097", "rs116855232", "rs1142345", "rs1050828",
+        "rs2395029", "rs3909184", "rs2844682", "rs267606617", "rs55886062",
+        "rs8175347",
+    }
+    if rsid in level_1a:
+        return "1A"
+    if sev == "HIGH":
+        return "1B"
+    if sev == "MODERATE":
+        return "2A"
+    return "2B"
+
+
+def _cyp_for_gene(gene: str) -> str | None:
+    """Map gene to its CYP family for Ayurvedic overlay lookup."""
+    g = gene.upper()
+    if g.startswith("CYP"):
+        return g
+    return None
+
+
+@router.get("/india_panel")
+async def pgx_india_panel() -> dict:
+    """IndoPGx flagship panel — variants grouped by gene with CPIC level,
+    India-vs-global frequency delta, drugs, and Ayurvedic CYP overlay.
+    Powers the /pgx flagship page.
+    """
+    # Group rules by gene
+    by_gene: dict[str, list[dict]] = {}
+    for rule in PGX_RULES:
+        gene = rule["gene"]
+        af_i, af_g = rule["af_india"], rule["af_global"]
+        ratio = (af_i / af_g) if af_g > 0 else None
+        wedge = af_i >= 0.10 and (ratio is None or ratio >= 1.5)
+        by_gene.setdefault(gene, []).append({
+            "rsid": rule["variant"],
+            "star_allele": rule["star"],
+            "af_india": af_i,
+            "af_global": af_g,
+            "ratio_india_vs_global": round(ratio, 2) if ratio else None,
+            "wedge": wedge,
+            "severity": rule["severity"],
+            "cpic_level": _cpic_level(rule),
+            "drugs": rule["drugs"],
+            "action": rule["action"],
+            "alternatives": [a["name"] for a in SAFER_ALTERNATIVES.get(rule["drugs"][0].lower(), [])][:2],
+        })
+
+    # Attach Ayurvedic overlay per gene
+    panel = []
+    for gene, variants in by_gene.items():
+        cyp = _cyp_for_gene(gene)
+        herb_interactions = [
+            h for h in AYURVEDIC_CYP_OVERLAY if h["cyp"] == cyp
+        ] if cyp else []
+        panel.append({
+            "gene": gene,
+            "variant_count": len(variants),
+            "variants": sorted(variants, key=lambda v: -v["af_india"]),
+            "herb_interactions": herb_interactions,
+        })
+
+    # Sort panel: genes with most India-wedge variants first
+    def _wedge_score(g: dict) -> int:
+        return sum(1 for v in g["variants"] if v["wedge"])
+    panel.sort(key=lambda g: (-_wedge_score(g), -g["variant_count"]))
+
+    # Top wedge variants for the hero metrics row
+    all_variants = [v for g in panel for v in g["variants"]]
+    wedges = sorted(
+        [v for v in all_variants if v["wedge"]],
+        key=lambda v: -(v.get("ratio_india_vs_global") or 0),
+    )[:6]
+
+    return {
+        "summary": {
+            "variant_count": len(PGX_RULES),
+            "gene_count": len(panel),
+            "wedge_count": sum(1 for v in all_variants if v["wedge"]),
+            "cpic_1a_count": sum(1 for v in all_variants if v["cpic_level"] == "1A"),
+            "herb_interaction_count": len(AYURVEDIC_CYP_OVERLAY),
+        },
+        "top_wedges": wedges,
+        "panel": panel,
+        "data_sources": [
+            "PharmGKB Clinical Annotations (Level 1A/1B)",
+            "CPIC Guidelines (cpicpgx.org)",
+            "IndiGen 1029-genomes panel (CSIR-IGIB)",
+            "GenomeAsia 100K — South Asian frequencies",
+            "Indian Pharmacogenomics literature (curated PMIDs)",
+        ],
+    }

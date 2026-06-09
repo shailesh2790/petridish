@@ -31,6 +31,14 @@
   --blue:        #3B82F6;
   --blue-dim:    rgba(59, 130, 246, 0.12);
 
+  /* PRD v2 brand tokens — saffron (India) + teal (science) */
+  --saffron:     #FF6B35;
+  --saffron-dim: rgba(255, 107, 53, 0.12);
+  --saffron-glow:rgba(255, 107, 53, 0.32);
+  --teal:        #00BFA5;
+  --teal-dim:    rgba(0, 191, 165, 0.12);
+  --teal-glow:   rgba(0, 191, 165, 0.32);
+
   --text-1: #F0F6FC;
   --text-2: #8B949E;
   --text-3: #4A5568;
@@ -54,6 +62,8 @@
   --purple-dim:  rgba(139, 92, 246, 0.14);
   --red-dim:     rgba(244, 63, 94, 0.14);
   --blue-dim:    rgba(59, 130, 246, 0.14);
+  --saffron-dim: rgba(255, 107, 53, 0.14);
+  --teal-dim:    rgba(0, 191, 165, 0.14);
 
   --text-1: #1F1A14;
   --text-2: #6B5F4F;
@@ -157,10 +167,20 @@ body {
   background-clip: text;
 }
 
+/* India brand gradient — saffron → teal (PRD v2) */
+.gradient-text-india {
+  background: linear-gradient(135deg, var(--saffron) 0%, #FF8C42 45%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Glow effects */
 .glow-green  { box-shadow: 0 0 20px var(--green-glow), 0 0 60px rgba(16,185,129,0.08); }
 .glow-amber  { box-shadow: 0 0 20px var(--amber-glow), 0 0 60px rgba(245,158,11,0.08); }
 .glow-sm     { box-shadow: 0 0 10px var(--green-glow); }
+.glow-saffron{ box-shadow: 0 0 20px var(--saffron-glow), 0 0 60px rgba(255,107,53,0.08); }
+.glow-teal   { box-shadow: 0 0 20px var(--teal-glow), 0 0 60px rgba(0,191,165,0.08); }
 
 /* Cards */
 .card {
@@ -264,6 +284,8 @@ body {
 .badge-purple { color: var(--purple); background: var(--purple-dim); border-color: rgba(139,92,246,0.25); }
 .badge-red    { color: var(--red);    background: var(--red-dim);    border-color: rgba(244,63,94,0.25); }
 .badge-blue   { color: var(--blue);   background: var(--blue-dim);   border-color: rgba(59,130,246,0.25); }
+.badge-saffron{ color: var(--saffron);background: var(--saffron-dim);border-color: rgba(255,107,53,0.30); }
+.badge-teal   { color: var(--teal);   background: var(--teal-dim);   border-color: rgba(0,191,165,0.30); }
 
 /* Button styles */
 .btn-primary {
@@ -332,6 +354,8 @@ body {
 [data-theme="warm"] .badge-purple { color: #6D28D9; }
 [data-theme="warm"] .badge-red    { color: #BE123C; }
 [data-theme="warm"] .badge-blue   { color: #1D4ED8; }
+[data-theme="warm"] .badge-saffron{ color: #C2410C; }
+[data-theme="warm"] .badge-teal   { color: #047857; }
 
 /* Network graph enhancements */
 .network-container {

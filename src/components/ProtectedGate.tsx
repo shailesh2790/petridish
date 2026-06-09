@@ -20,6 +20,7 @@ const PROTECTED_PREFIXES = [
   "/batch",
   "/pharmacogenomics",
   "/pgx-api",
+  "/pgx",
   "/query",
   "/compare",
   "/dashboard",

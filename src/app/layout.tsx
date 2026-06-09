@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Multi-hop reasoning over 4.3M biomedical relationships, extended with Indian population genomics, a curated Ayurvedic phytochemistry layer (IMPPAT 2.0), and medical image analysis. See /methods for live data state.",
 };
 
-const NAV_LINKS = [
+const NAV_LINKS: Array<{ href: string; label: string; color: string; hot?: boolean; alert?: boolean; india?: boolean }> = [
   { href: "/query",            label: "Query",        color: "hover:text-emerald-400" },
   { href: "/rare",             label: "Rare Disease", color: "hover:text-red-400",    hot: true },
   { href: "/twin",             label: "Twin",         color: "hover:text-cyan-400" },
@@ -27,13 +27,14 @@ const NAV_LINKS = [
   { href: "/hypothesis",       label: "Hypothesis",   color: "hover:text-yellow-400" },
   { href: "/repurpose",        label: "Repurpose",    color: "hover:text-blue-400" },
   { href: "/oncorepurpose",    label: "OncoRepurpose",color: "hover:text-purple-400", hot: true },
-  { href: "/epionco",          label: "EpiOnco",      color: "hover:text-purple-400", hot: true },
-  { href: "/validate",         label: "Ayurveda",     color: "hover:text-orange-400" },
-  { href: "/herbcheck",        label: "HerbCheck",    color: "hover:text-red-400",    hot: true },
-  { href: "/pedonco",          label: "PediOncoPGx",  color: "hover:text-red-400",    hot: true },
+  { href: "/pgx",              label: "IndoPGx",      color: "hover:text-orange-400", hot: true, india: true },
+  { href: "/epionco",          label: "EpiOnco",      color: "hover:text-purple-400", hot: true, india: true },
+  { href: "/validate",         label: "Ayurveda",     color: "hover:text-orange-400", india: true },
+  { href: "/herbcheck",        label: "HerbCheck",    color: "hover:text-red-400",    hot: true, india: true },
+  { href: "/pedonco",          label: "PediOncoPGx",  color: "hover:text-red-400",    hot: true, india: true },
   { href: "/blastprofiler",    label: "BlastProfiler",color: "hover:text-blue-400",   hot: true },
-  { href: "/pharmacogenomics", label: "PGx",          color: "hover:text-purple-400" },
-  { href: "/pgx-api",          label: "PGx API",      color: "hover:text-purple-400",  hot: true },
+  { href: "/pharmacogenomics", label: "PGx",          color: "hover:text-purple-400", india: true },
+  { href: "/pgx-api",          label: "PGx API",      color: "hover:text-purple-400",  hot: true, india: true },
   { href: "/synergy",          label: "Synergy",      color: "hover:text-cyan-400" },
   { href: "/alerts",           label: "Alerts",       color: "hover:text-red-400",    alert: true },
   { href: "/batch",            label: "Batch",        color: "hover:text-emerald-400" },
@@ -65,25 +66,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             {/* Logo */}
             <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
-              {/* DNA helix icon */}
+              {/* DNA helix icon — teal (science) + saffron (India) */}
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <circle cx="14" cy="14" r="13" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
-                <path d="M8 6 C12 9 16 9 20 6" stroke="#10B981" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-                <path d="M8 10 C12 13 16 13 20 10" stroke="#10B981" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.7"/>
-                <path d="M8 14 C12 17 16 17 20 14" stroke="#10B981" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.5"/>
-                <path d="M8 18 C12 21 16 21 20 18" stroke="#F59E0B" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.7"/>
-                <path d="M8 22 C12 25 16 25 20 22" stroke="#F59E0B" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-                <line x1="8" y1="6" x2="8" y2="22" stroke="rgba(16,185,129,0.4)" strokeWidth="1"/>
-                <line x1="20" y1="6" x2="20" y2="22" stroke="rgba(245,158,11,0.4)" strokeWidth="1"/>
+                <circle cx="14" cy="14" r="13" stroke="rgba(0,191,165,0.3)" strokeWidth="1" />
+                <path d="M8 6 C12 9 16 9 20 6" stroke="#00BFA5" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                <path d="M8 10 C12 13 16 13 20 10" stroke="#00BFA5" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.7"/>
+                <path d="M8 14 C12 17 16 17 20 14" stroke="#00BFA5" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.5"/>
+                <path d="M8 18 C12 21 16 21 20 18" stroke="#FF6B35" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.7"/>
+                <path d="M8 22 C12 25 16 25 20 22" stroke="#FF6B35" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                <line x1="8" y1="6" x2="8" y2="22" stroke="rgba(0,191,165,0.4)" strokeWidth="1"/>
+                <line x1="20" y1="6" x2="20" y2="22" stroke="rgba(255,107,53,0.4)" strokeWidth="1"/>
               </svg>
               <span style={{ fontWeight: 800, fontSize: 17, letterSpacing: "-0.02em", color: "var(--text-1)" }}>
-                Petri<span style={{ color: "var(--green)" }}>Dish</span>
+                Petri<span style={{ color: "var(--teal)" }}>Dish</span>
               </span>
             </Link>
 
             {/* Links + theme toggle */}
             <div style={{ display: "flex", alignItems: "center", gap: 2, overflowX: "auto" }}>
-              {NAV_LINKS.map(({ href, label, alert, hot }) => (
+              {NAV_LINKS.map(({ href, label, alert, hot, india }) => (
                 <Link
                   key={href}
                   href={href}
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 >
                   {alert && <span style={{ fontSize: 10 }}>⚠</span>}
                   {hot && <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--cyan)", display: "inline-block", animation: "pulse-glow 2s infinite", flexShrink: 0 }} />}
+                  {india && !hot && <span title="India-specific" style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--saffron)", display: "inline-block", flexShrink: 0 }} />}
                   {label}
                 </Link>
               ))}
