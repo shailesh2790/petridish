@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 const NAV_LINKS: Array<{ href: string; label: string; color: string; hot?: boolean; alert?: boolean; india?: boolean }> = [
+  { href: "/demo",             label: "Demo",         color: "hover:text-orange-400", hot: true },
   { href: "/query",            label: "Query",        color: "hover:text-emerald-400" },
   { href: "/rare",             label: "Rare Disease", color: "hover:text-red-400",    hot: true },
   { href: "/twin",             label: "Twin",         color: "hover:text-cyan-400" },
@@ -28,6 +29,7 @@ const NAV_LINKS: Array<{ href: string; label: string; color: string; hot?: boole
   { href: "/repurpose",        label: "Repurpose",    color: "hover:text-blue-400" },
   { href: "/oncorepurpose",    label: "OncoRepurpose",color: "hover:text-purple-400", hot: true },
   { href: "/pgx",              label: "IndoPGx",      color: "hover:text-orange-400", hot: true, india: true },
+  { href: "/ayurbridge",       label: "AyurBridge",   color: "hover:text-orange-400", hot: true, india: true },
   { href: "/epionco",          label: "EpiOnco",      color: "hover:text-purple-400", hot: true, india: true },
   { href: "/validate",         label: "Ayurveda",     color: "hover:text-orange-400", india: true },
   { href: "/herbcheck",        label: "HerbCheck",    color: "hover:text-red-400",    hot: true, india: true },
@@ -41,6 +43,7 @@ const NAV_LINKS: Array<{ href: string; label: string; color: string; hot?: boole
   { href: "/search",           label: "Search",       color: "hover:text-blue-400" },
   { href: "/api-docs",         label: "API",          color: "hover:text-emerald-400" },
   { href: "/methods",          label: "Methods",      color: "hover:text-green-400" },
+  { href: "/for-labs",         label: "For Labs",     color: "hover:text-teal-400" },
   { href: "/graph",            label: "Graph",        color: "hover:text-purple-400" },
 ];
 

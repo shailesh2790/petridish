@@ -1,0 +1,296 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+// Investor 5-min walkthrough — three pre-loaded showcase cards.
+// Each card surfaces a single sharp claim, the underlying evidence, the
+// India-specific wedge, and a deep link into the live module. No auth wall.
+
+interface Showcase {
+  id: string;
+  badge: string;
+  badgeClass: string;
+  title: string;
+  subtitle: string;
+  wedge: string;
+  story: string;
+  metrics: Array<{ label: string; value: string; emphasis?: boolean }>;
+  evidence: Array<{ label: string; detail: string }>;
+  deepLink: string;
+  deepLinkLabel: string;
+  pmids: string[];
+}
+
+const SHOWCASES: Showcase[] = [
+  {
+    id: "pediatric-rescue",
+    badge: "PediOncoPGx",
+    badgeClass: "badge-red",
+    title: "An 8-year-old with B-ALL and 6-MP-induced neutropenia",
+    subtitle: "PetriDish flags NUDT15 c.415C>T before the next dose",
+    wedge: "18% of South Asian children carry NUDT15 c.415C>T — 1.8× global rate. 6-mercaptopurine standard dose causes severe myelosuppression. CPIC says 30–50 mg/m²/day in heterozygotes, avoid in homozygotes.",
+    story:
+      "Maintenance phase of B-ALL. ANC drops to 200. Standard workflow: hold drug, give G-CSF, hope. PetriDish workflow: NUDT15 genotype already flagged at induction; dose reduced 50% from week 1; the crisis never happens. CPIC 1A — strongest possible evidence grade.",
+    metrics: [
+      { label: "South Asian carrier rate", value: "18%", emphasis: true },
+      { label: "Global carrier rate", value: "10%" },
+      { label: "CPIC level", value: "1A" },
+      { label: "Dose reduction (het)", value: "50%" },
+    ],
+    evidence: [
+      { label: "PMID 33713620", detail: "NUDT15 c.415C>T frequency in Indian B-ALL cohort (TMC Mumbai)" },
+      { label: "CPIC 2018",   detail: "Thiopurine guideline: TPMT + NUDT15 dose adjustment matrix" },
+      { label: "IndiGen 1029", detail: "CSIR-IGIB whole-genome panel — pan-India allele frequencies" },
+    ],
+    deepLink: "/pedonco",
+    deepLinkLabel: "Open PediOncoPGx →",
+    pmids: ["33713620", "30447069"],
+  },
+  {
+    id: "indopgx-clopidogrel",
+    badge: "IndoPGx",
+    badgeClass: "badge-saffron",
+    title: "55-year-old post-MI on clopidogrel — STEMI redux at week 8",
+    subtitle: "PetriDish would have caught CYP2C19*2 at discharge",
+    wedge: "23% of Indians carry CYP2C19*2 (vs 15% global). These poor metabolisers cannot activate clopidogrel — they look adherent but are functionally untreated. The cardiology workflow doesn't test PGx upfront; the stent thromboses; the patient comes back.",
+    story:
+      "Real wedge: a $5 pre-discharge genotype prevents an ICU readmission. PetriDish's /pgx/check endpoint returns sub-200ms HIGH severity, recommends Ticagrelor or Prasugrel with rationale, and surfaces the IndiGen prior even without a genotype on file. Designed for EHR embedding (MocDoc / Practo / ABDM).",
+    metrics: [
+      { label: "Indian *2 frequency", value: "23%", emphasis: true },
+      { label: "Global *2 frequency", value: "15%" },
+      { label: "API latency target", value: "<200ms" },
+      { label: "CPIC level", value: "1A" },
+    ],
+    evidence: [
+      { label: "PMID 22020762", detail: "CYP2C19 polymorphism in North Indian CAD cohort" },
+      { label: "CPIC 2022",    detail: "Antiplatelet guideline — *2 carriers: switch to prasugrel/ticagrelor" },
+      { label: "Ind. Heart J.", detail: "Stent thrombosis rates by CYP2C19 genotype, AIIMS series" },
+    ],
+    deepLink: "/pgx",
+    deepLinkLabel: "Open IndoPGx (55 variants) →",
+    pmids: ["22020762", "35034941"],
+  },
+  {
+    id: "epionco-oscc",
+    badge: "EpiOnco",
+    badgeClass: "badge-purple",
+    title: "Oral squamous cell carcinoma — India is not TCGA",
+    subtitle: "Tumour Ability Score reweighted for Indian epigenetic signatures",
+    wedge: "Indian OSCC has unique hypomethylated p53 + DNMT3A overexpression patterns documented by PMID:17139279 and a NE-India HNC signature (PMID:33033692) that doesn't appear in TCGA. EpiOnco computes a Tumour Ability Score with an India delta (Δ TAS = India − Global), explains the hallmarks driving the difference, and recommends epigenetic drugs (Azacitidine, Decitabine, EZH2 inhibitors) ranked for the Indian profile.",
+    story:
+      "TCGA-derived recommendations leave 6 of the 14 cancer hallmarks under-targeted for Indian patients. EpiOnco surfaces the 50 curated epifactors (Writers/Readers/Erasers/Remodelers), flags the 3 documented India-specific signatures with PMID citations, and exports a Tumour Brief PDF the oncologist can carry into board.",
+    metrics: [
+      { label: "Curated epifactors", value: "50", emphasis: true },
+      { label: "India signatures", value: "3" },
+      { label: "Cancer hallmarks", value: "14" },
+      { label: "Approved epi-drugs", value: "14" },
+    ],
+    evidence: [
+      { label: "PMID 17139279", detail: "Hypomethylation in Indian OSCC — distinct from TCGA HNSC" },
+      { label: "PMID 33033692", detail: "NE-India HNC EBV-driven epigenetic signature" },
+      { label: "PMID 36059159", detail: "Pancreatic ductal AdenoCa — Indian DNMT3A methylome" },
+    ],
+    deepLink: "/epionco",
+    deepLinkLabel: "Open EpiOnco →",
+    pmids: ["17139279", "33033692", "36059159"],
+  },
+];
+
+export default function DemoPage() {
+  const [openCard, setOpenCard] = useState<string>(SHOWCASES[0].id);
+
+  return (
+    <main style={{ minHeight: "100vh", background: "var(--bg)" }}>
+      <div style={{ maxWidth: 1180, margin: "0 auto", padding: "40px 24px" }}>
+
+        {/* Hero */}
+        <div style={{ marginBottom: 36 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
+            <span className="badge badge-saffron">5-minute walkthrough</span>
+            <span className="badge badge-teal">No login required</span>
+            <span style={{ color: "var(--text-3)", fontSize: 12 }}>For investors, hospital CMIOs, biotech BD leads</span>
+          </div>
+          <h1 style={{ fontSize: 40, fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: 14 }}>
+            <span className="gradient-text-india">PetriDish</span>
+            <span style={{ color: "var(--text-1)" }}> in 5 minutes</span>
+          </h1>
+          <p style={{ color: "var(--text-2)", fontSize: 16, maxWidth: 880, lineHeight: 1.7 }}>
+            Three real Indian clinical wedges PetriDish catches before the standard workflow.
+            Click any card to see the evidence, the metrics, and the live module behind it.
+            Total reading time: ~5 minutes. Live system is one click below each card.
+          </p>
+          <div style={{ display: "flex", gap: 16, marginTop: 18, flexWrap: "wrap" }}>
+            <div style={{ fontSize: 13, color: "var(--text-3)" }}>
+              <span style={{ color: "var(--saffron)", fontWeight: 700, fontSize: 16 }}>90,650</span> nodes ·{" "}
+              <span style={{ color: "var(--teal)", fontWeight: 700, fontSize: 16 }}>4.4M</span> relationships
+            </div>
+            <div style={{ fontSize: 13, color: "var(--text-3)" }}>
+              <span style={{ color: "var(--saffron)", fontWeight: 700, fontSize: 16 }}>55</span> CPIC-graded PGx variants
+            </div>
+            <div style={{ fontSize: 13, color: "var(--text-3)" }}>
+              <span style={{ color: "var(--saffron)", fontWeight: 700, fontSize: 16 }}>100</span> IMPPAT phytochemicals ·{" "}
+              <span style={{ color: "var(--teal)", fontWeight: 700, fontSize: 16 }}>50</span> curated epifactors
+            </div>
+          </div>
+        </div>
+
+        {/* Showcase cards */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          {SHOWCASES.map((sc, i) => {
+            const isOpen = openCard === sc.id;
+            return (
+              <div
+                key={sc.id}
+                className="card"
+                style={{
+                  padding: 0,
+                  overflow: "hidden",
+                  borderColor: isOpen ? "var(--saffron)" : "var(--border)",
+                  transition: "border-color 0.2s",
+                }}
+              >
+                {/* Header (clickable) */}
+                <button
+                  onClick={() => setOpenCard(isOpen ? "" : sc.id)}
+                  style={{
+                    width: "100%",
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: "20px 22px",
+                    textAlign: "left",
+                    display: "flex",
+                    gap: 18,
+                    alignItems: "flex-start",
+                    color: "inherit",
+                  }}
+                >
+                  <div style={{
+                    width: 36, height: 36, borderRadius: 18,
+                    background: isOpen ? "var(--saffron)" : "var(--surface-2)",
+                    color: isOpen ? "#FFF" : "var(--text-2)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontWeight: 800, fontSize: 15, flexShrink: 0,
+                  }}>{i + 1}</div>
+
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 6, flexWrap: "wrap" }}>
+                      <span className={`badge ${sc.badgeClass}`}>{sc.badge}</span>
+                      <span style={{ fontSize: 11, color: "var(--text-3)", letterSpacing: "0.06em" }}>
+                        PMID {sc.pmids.slice(0, 2).join(" · ")}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 18, fontWeight: 800, color: "var(--text-1)", lineHeight: 1.3 }}>
+                      {sc.title}
+                    </div>
+                    <div style={{ fontSize: 13.5, color: "var(--text-2)", marginTop: 4 }}>
+                      {sc.subtitle}
+                    </div>
+                  </div>
+                  <div style={{ fontSize: 18, color: "var(--text-3)", paddingTop: 6 }}>
+                    {isOpen ? "−" : "+"}
+                  </div>
+                </button>
+
+                {/* Expanded body */}
+                {isOpen && (
+                  <div style={{ padding: "0 22px 22px 76px", borderTop: "1px dashed var(--border)" }}>
+                    {/* Wedge */}
+                    <div style={{ marginTop: 16, marginBottom: 16, padding: 12, background: "var(--saffron-dim)", borderRadius: 10, borderLeft: "3px solid var(--saffron)" }}>
+                      <div className="section-label" style={{ color: "var(--saffron)", marginBottom: 6 }}>The India wedge</div>
+                      <div style={{ fontSize: 13.5, color: "var(--text-1)", lineHeight: 1.65 }}>{sc.wedge}</div>
+                    </div>
+
+                    {/* Metrics */}
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginBottom: 16 }}>
+                      {sc.metrics.map((m) => (
+                        <div key={m.label} style={{
+                          background: "var(--surface-2)",
+                          borderRadius: 10,
+                          padding: "12px 14px",
+                          border: m.emphasis ? "1px solid var(--saffron)" : "1px solid var(--border)",
+                        }}>
+                          <div style={{
+                            fontSize: 22, fontWeight: 900,
+                            color: m.emphasis ? "var(--saffron)" : "var(--teal)",
+                          }}>{m.value}</div>
+                          <div className="section-label" style={{ marginTop: 2 }}>{m.label}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Story */}
+                    <div style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.75, marginBottom: 16 }}>
+                      {sc.story}
+                    </div>
+
+                    {/* Evidence */}
+                    <div style={{ marginBottom: 18 }}>
+                      <div className="section-label" style={{ color: "var(--teal)", marginBottom: 8 }}>Evidence trail</div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                        {sc.evidence.map((e) => (
+                          <div key={e.label} style={{ display: "flex", gap: 12, fontSize: 13, color: "var(--text-2)" }}>
+                            <div style={{ minWidth: 130, color: "var(--teal)", fontWeight: 600, fontFamily: "monospace", fontSize: 12 }}>
+                              {e.label}
+                            </div>
+                            <div>{e.detail}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* CTA */}
+                    <Link href={sc.deepLink} style={{ textDecoration: "none" }}>
+                      <button className="btn-primary" style={{ padding: "10px 18px", fontSize: 14 }}>
+                        {sc.deepLinkLabel}
+                      </button>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer CTAs */}
+        <div style={{ marginTop: 40, padding: 24, background: "var(--surface-2)", borderRadius: 16, border: "1px solid var(--border)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20, alignItems: "center" }}>
+            <div>
+              <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 8 }}>
+                Want to go deeper?
+              </h3>
+              <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.65 }}>
+                See live data state, knowledge-graph composition, and the validation roadmap.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <Link href="/methods" style={{ textDecoration: "none" }}>
+                <button className="btn-ghost" style={{ padding: "10px 16px", fontSize: 13, width: "100%" }}>
+                  /methods — live data state &amp; transparency
+                </button>
+              </Link>
+              <Link href="/for-labs" style={{ textDecoration: "none" }}>
+                <button className="btn-ghost" style={{ padding: "10px 16px", fontSize: 13, width: "100%" }}>
+                  /for-labs — research collaboration tracks
+                </button>
+              </Link>
+              <a href="mailto:shailesh.tripathi2706@gmail.com?subject=PetriDish — investor inquiry" style={{ textDecoration: "none" }}>
+                <button className="btn-primary" style={{ padding: "10px 16px", fontSize: 13, width: "100%" }}>
+                  Email Shailesh →
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Honesty note */}
+        <div style={{ marginTop: 24, padding: 16, fontSize: 12, color: "var(--text-3)", lineHeight: 1.7, border: "1px dashed var(--border)", borderRadius: 10 }}>
+          <strong style={{ color: "var(--text-2)" }}>Truth-in-claims:</strong>{" "}
+          PetriDish is decision-support software, not a regulatory-approved diagnostic. Clinical recommendations cite their evidence grade and PMIDs. Indian frequencies blend IndiGen 1029-genome, GenomeAsia 100K, and published Indian cohort PMIDs — exact provenance is on <Link href="/methods" style={{ color: "var(--teal)" }}>/methods</Link>. No clinical validation paper yet — that&apos;s the next milestone.
+        </div>
+
+      </div>
+    </main>
+  );
+}

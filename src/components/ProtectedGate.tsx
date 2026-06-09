@@ -21,6 +21,7 @@ const PROTECTED_PREFIXES = [
   "/pharmacogenomics",
   "/pgx-api",
   "/pgx",
+  "/ayurbridge",
   "/query",
   "/compare",
   "/dashboard",
