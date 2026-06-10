@@ -486,6 +486,32 @@ PGX_RULES = [
      "drugs": ["fluorouracil", "capecitabine"],
      "severity": "HIGH", "af_india": 0.001, "af_global": 0.005,
      "action": "DPD deficiency — reduce 5-FU dose 50% or avoid. CPIC 1A."},
+
+    # ── Autoimmune-drug overlays (PRD: india_autoimmune_prd.md P0) ───────────
+    {"variant": "rs1801131", "gene": "MTHFR_AI", "star": "A1298C",
+     "drugs": ["methotrexate", "sulfasalazine"],
+     "severity": "MODERATE", "af_india": 0.28, "af_global": 0.32,
+     "action": "Reduced folate cycle — MTX toxicity risk in RA/SLE/AS; intensify folinic acid rescue. Test before high-dose MTX."},
+    {"variant": "rs2070676", "gene": "G6PD", "star": "A-",
+     "drugs": ["hydroxychloroquine", "sulfasalazine", "dapsone"],
+     "severity": "MODERATE", "af_india": 0.04, "af_global": 0.03,
+     "action": "Haemolysis risk on HCQ for SLE / sulfasalazine for RA — screen G6PD before; rare but actionable."},
+    {"variant": "rs3745274", "gene": "CYP2B6", "star": "*6",
+     "drugs": ["cyclophosphamide"],
+     "severity": "MODERATE", "af_india": 0.27, "af_global": 0.21,
+     "action": "Reduced cyclophosphamide activation — relevant for lupus nephritis induction; consider pulse dosing strategy."},
+    {"variant": "rs1045642", "gene": "ABCB1_AI", "star": "3435C>T",
+     "drugs": ["tacrolimus", "cyclosporine", "mycophenolate"],
+     "severity": "INFO", "af_india": 0.45, "af_global": 0.53,
+     "action": "Altered P-gp expression — affects immunosuppressant levels in SLE / IBD; monitor trough."},
+    {"variant": "rs17708472", "gene": "ITPA", "star": "94C>A",
+     "drugs": ["azathioprine", "6-mercaptopurine"],
+     "severity": "MODERATE", "af_india": 0.13, "af_global": 0.07,
+     "action": "Inosine triphosphatase deficiency — thiopurine adverse effects (flu-like, pancreatitis) more frequent in IBD/SLE Indian carriers."},
+    {"variant": "rs2231142", "gene": "ABCG2_AI", "star": "Q141K",
+     "drugs": ["sulfasalazine"],
+     "severity": "INFO", "af_india": 0.30, "af_global": 0.12,
+     "action": "Reduced sulfasalazine transport — altered efficacy + tolerance in RA / IBD; emerging Level 2A evidence."},
 ]
 
 

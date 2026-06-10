@@ -72,6 +72,32 @@ const SHOWCASES: Showcase[] = [
     pmids: ["22020762", "35034941"],
   },
   {
+    id: "indiaauto-as",
+    badge: "IndiaAuto",
+    badgeClass: "badge-saffron",
+    title: "32-year-old woman with chronic back pain — 7 years to AS diagnosis",
+    subtitle: "PetriDish flags HLA-B*27 + India-specific RA risk allele DRB1*04:05",
+    wedge:
+      "Ankylosing spondylitis in Indian women is under-diagnosed for 5-9 years on average. Western guidelines gate on HLA-B*27 (8% European, 4% Indian) — but the lower Indian frequency means test-gating misses cases. PetriDish surfaces HLA-B*27 status + DRB1*04:05 (a South-Indian-enriched RA risk allele invisible in Western GWAS panels) + the AS-mimicking conditions over-represented in Indian women (chronic mechanical back pain, atypical psoriatic arthritis).",
+    story:
+      "30M+ Indians live with autoimmune conditions — South Asian GWAS coverage is <2%. IndiaAuto curates 15 HLA alleles × 8 autoimmune diseases with Indian frequency overlays + India-specific Ayurvedic immunomodulators (Boswellic acid for AS — RCT grade, Curcumin for RA — RCT grade). For the rheumatologist's 90-second clinical lookup, not a Phase 3 trial readout.",
+    metrics: [
+      { label: "Indian autoimmune burden", value: "30M+", emphasis: true },
+      { label: "South Asians in GWAS", value: "<2%" },
+      { label: "HLA alleles curated", value: "15" },
+      { label: "RCT-grade Ayurvedic", value: "12" },
+    ],
+    evidence: [
+      { label: "PMID 20413530", detail: "HLA-B*27 + AS — AIIMS / Mumbai cohort" },
+      { label: "PMID 17763428", detail: "DRB1*04:05 RA risk — South Indian Tamil cohort (Western-invisible)" },
+      { label: "PMID 26139013", detail: "Behcet's 12× more common in India — silk-road wedge" },
+      { label: "PMID 16882116", detail: "Boswellic acid in IBD/AS — clinical RCT evidence" },
+    ],
+    deepLink: "/autoimmune",
+    deepLinkLabel: "Open IndiaAuto →",
+    pmids: ["20413530", "17763428"],
+  },
+  {
     id: "epionco-oscc",
     badge: "EpiOnco",
     badgeClass: "badge-purple",

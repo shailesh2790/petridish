@@ -22,6 +22,7 @@ const PROTECTED_PREFIXES = [
   "/pgx-api",
   "/pgx",
   "/ayurbridge",
+  "/autoimmune",
   "/query",
   "/compare",
   "/dashboard",
