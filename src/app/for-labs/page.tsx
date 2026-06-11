@@ -15,6 +15,28 @@ interface Track {
 
 const TRACKS: Track[] = [
   {
+    badge: "Track 0 · TB Differential safety validation",
+    badgeClass: "badge-red",
+    title: "Sign-off PetriDish's safety-critical TB gate",
+    pitch:
+      "PetriDish ships the only Indian autoimmune CDSS that refuses to give a risk score until TB is excluded (tb_diff.md v1.0). Logic is implemented; reviewer sign-off and a retrospective validation cohort are gating launch.",
+    weBring: [
+      "Full scoring engine — constitutional / respiratory / joint / epidemiological / lymph / lab",
+      "Red and amber flag overrides + state TB burden table (India TB Report 2023)",
+      "Output schema with clinician note + bilingual patient message + recommended investigations",
+      "Engineering bandwidth to recalibrate weights against your cohort",
+      "Co-author credit · ethics-committee paperwork drafting support",
+    ],
+    youBring: [
+      "Senior rheumatologist OR senior infectious-disease physician sign-off (AIIMS / PGIMER / CMC equivalent)",
+      "Retrospective cohort: ≥ 50 confirmed TB arthritis · ≥ 30 Poncet's · ≥ 100 early RA · ≥ 20 TB+autoimmune · ≥ 50 normal controls",
+      "EMR / paper records access (de-identified)",
+      "Local ethics committee submission",
+    ],
+    output: "Validated module hitting ≥95% sensitivity for TB_FLAG, ≤5% false negative rate. Joint preprint in Indian J Rheumatol or Lancet South-East Asia.",
+    timeline: "10–14 weeks to validation report",
+  },
+  {
     badge: "Track 1 · Clinical validation",
     badgeClass: "badge-saffron",
     title: "Co-author a validation paper",

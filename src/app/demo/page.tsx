@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "tb-differential",
+    badge: "TB Differential",
+    badgeClass: "badge-red",
+    title: "34-year-old schoolteacher, Bihar — fever + joint pain + cough",
+    subtitle: "PetriDish refuses to give an autoimmune score. That's the feature.",
+    wedge:
+      "India has 2.8M new TB cases/year. TB-associated polyarthritis (Poncet's disease) mimics early RA exactly. Starting methotrexate or a biologic on an undiagnosed TB patient causes rapid dissemination, miliary TB, and TB meningitis. The TB Differential module runs BEFORE any autoimmune score and outputs TB_CANNOT_EXCLUDE when the picture is mixed — not a guess. This is the gate every Indian autoimmune CDSS needs and almost none have.",
+    story:
+      "Most LLM health tools confidently hallucinate a diagnosis. This one says 'do not initiate immunosuppressive therapy until TB has been excluded.' That refusal is the credibility moat investors and AIIMS rheumatologists actually want to see. Module implements tb_diff.md v1.0 — TB-feature scoring (constitutional / respiratory / joint / epidemiological / lymph / lab) + autoimmune adjustments + red and amber flag overrides + State TB burden table (Bihar +9, Kerala +0) + bilingual patient message. PRE-VALIDATION: cohort recruitment open via /for-labs.",
+    metrics: [
+      { label: "India TB cases/year", value: "2.8M", emphasis: true },
+      { label: "Latent TB prevalence", value: "~40%" },
+      { label: "Rheumatology OPD TB%", value: "8–12%" },
+      { label: "FN rate ceiling", value: "≤5%" },
+    ],
+    evidence: [
+      { label: "tb_diff.md v1.0", detail: "Module spec — scoring + flags + decision rules" },
+      { label: "India TB Report 2023", detail: "Central TB Division burden classification" },
+      { label: "AIIMS Rheum OPD", detail: "8–12% of polyarthritis presentations had TB" },
+      { label: "Poncet's series", detail: "TB-associated reactive polyarthritis — mimics early RA" },
+    ],
+    deepLink: "/tb-differential",
+    deepLinkLabel: "Try the safety gate →",
+    pmids: ["see-tb_diff-md", "ICMR-2023"],
+  },
+  {
     id: "pediatric-rescue",
     badge: "PediOncoPGx",
     badgeClass: "badge-red",

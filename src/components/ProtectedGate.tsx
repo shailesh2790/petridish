@@ -23,6 +23,7 @@ const PROTECTED_PREFIXES = [
   "/pgx",
   "/ayurbridge",
   "/autoimmune",
+  "/tb-differential",
   "/query",
   "/compare",
   "/dashboard",
