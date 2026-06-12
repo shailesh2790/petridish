@@ -1897,11 +1897,13 @@ from api.pgx import router as pgx_router  # noqa: E402
 from api.rare import router as rare_router  # noqa: E402
 from api.autoimmune import router as autoimmune_router  # noqa: E402
 from api.tb_differential import router as tb_diff_router  # noqa: E402
+from api.autocure import router as autocure_router  # noqa: E402
 app.include_router(patient_router)
 app.include_router(pgx_router)
 app.include_router(rare_router)
 app.include_router(autoimmune_router)
 app.include_router(tb_diff_router)
+app.include_router(autocure_router)
 
 
 # ---------------------------------------------------------------------------

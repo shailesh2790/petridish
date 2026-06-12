@@ -98,6 +98,26 @@ const TRACKS: Track[] = [
     output: "Cohort-specific EpiOnco that the senior PI demos at AIIMS / Tata Memorial.",
     timeline: "6–10 weeks to working demo",
   },
+  {
+    badge: "Track 5 · Ayurvedic–PGx interaction landscape",
+    badgeClass: "badge-purple",
+    title: "Characterise India's herb-drug interaction blind spot",
+    pitch:
+      "AutoCure carries 30+ Ayurvedic contraindications today (Ashwagandha in SLE, Curcumin + warfarin, Piperine + MTX via CYP3A4). They're sourced from PMIDs but the systematic landscape — top 20 Ayurvedic compounds × top 10 autoimmune drugs across CYP2D6/3A4/2C19 — has never been characterised. india_autoimmune.md §14.5 frames it as the open research question.",
+    weBring: [
+      "12 curated compounds already in the knowledge graph (pathway + targets + PMIDs)",
+      "PGx variant overlay (61 variants, IndoPGx /pgx flagship)",
+      "Computational docking pipeline scaffold",
+      "Co-authorship + AYUSH ministry / NMPB grant drafting support",
+    ],
+    youBring: [
+      "Wet-lab CYP inhibition assay capacity (CYP2D6 / 3A4 / 2C19 microsomes)",
+      "Optional: clinical pharmacology PI for healthy-volunteer PK study (curcumin + piperine + methotrexate)",
+      "Ethics committee + DCGI study approval",
+    ],
+    output: "First systematic Indian herb-PGx-drug interaction atlas. AYUSH ministry / NMPB grant submission + 2 first-author papers (in vitro + in silico).",
+    timeline: "16–24 weeks to atlas v1",
+  },
 ];
 
 const USE_CASES = [

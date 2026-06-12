@@ -32,6 +32,7 @@ const NAV_LINKS: Array<{ href: string; label: string; color: string; hot?: boole
   { href: "/ayurbridge",       label: "AyurBridge",   color: "hover:text-orange-400", hot: true, india: true },
   { href: "/autoimmune",       label: "IndiaAuto",    color: "hover:text-orange-400", hot: true, india: true },
   { href: "/tb-differential",  label: "TB Diff",      color: "hover:text-red-400",    hot: true, india: true },
+  { href: "/autocure",         label: "AutoCure",     color: "hover:text-purple-400", hot: true, india: true },
   { href: "/epionco",          label: "EpiOnco",      color: "hover:text-purple-400", hot: true, india: true },
   { href: "/validate",         label: "Ayurveda",     color: "hover:text-orange-400", india: true },
   { href: "/herbcheck",        label: "HerbCheck",    color: "hover:text-red-400",    hot: true, india: true },

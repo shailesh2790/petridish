@@ -98,6 +98,32 @@ const SHOWCASES: Showcase[] = [
     pmids: ["22020762", "35034941"],
   },
   {
+    id: "autocure-sle-ashwagandha",
+    badge: "AutoCure",
+    badgeClass: "badge-purple",
+    title: "SLE patient · doctor considers adding Ashwagandha for fatigue",
+    subtitle: "AutoCure stops the prescription cold. This is the difference between safety-engineered software and a chatbot.",
+    wedge:
+      "Ashwagandha (Withania somnifera) is a classical Ayurvedic adaptogen widely prescribed for fatigue. It also STIMULATES immune function — withanolides modulate Th1/Th2 balance and reduce immunosuppressant efficacy. In SLE, Hashimoto's, and other autoimmune disease where the immune system is the problem, Ashwagandha can trigger flares. This contraindication exists in PubMed (PMID 16765591 + multiple case reports) but is not in any decision-support system in India. AutoCure surfaces it as a CONTRAINDICATED red banner before the prescription is written.",
+    story:
+      "Most Indian autoimmune patients use Ayurvedic and modern therapy in parallel. The herb-drug interaction landscape is uncharacterised (open research wedge #14.5 from india_autoimmune.md). AutoCure maps 6 immune pathways × 19 modern drugs × 12 Ayurvedic compounds for 8 autoimmune diseases with India-specific pathway context — and flags every triggered contraindication automatically when patient context matches. Investors and AIIMS rheumatologists ask the same question: does the system know what NOT to give? AutoCure does.",
+    metrics: [
+      { label: "Immune pathways modeled", value: "6", emphasis: true },
+      { label: "Modern drugs (with PGx)", value: "19" },
+      { label: "Ayurvedic compounds", value: "12" },
+      { label: "Contraindications", value: "30+" },
+    ],
+    evidence: [
+      { label: "PMID 16765591", detail: "Withaferin A immune-stimulating mechanism — SLE contraindication source" },
+      { label: "PMID 22531146", detail: "Curcumin RA RCT — ACR20 comparable to diclofenac (Chandran & Goel)" },
+      { label: "PMID 11375833", detail: "Boswellia in Crohn's — non-inferior to mesalazine (Gupta et al.)" },
+      { label: "Spec §14.5",   detail: "Ayurvedic-pharmacogenomics interaction landscape — open BIRAC/AYUSH wedge" },
+    ],
+    deepLink: "/autocure",
+    deepLinkLabel: "See the safety logic →",
+    pmids: ["16765591", "22531146"],
+  },
+  {
     id: "indiaauto-as",
     badge: "IndiaAuto",
     badgeClass: "badge-saffron",
