@@ -628,11 +628,16 @@ async def autocure_rationale(req: AutoCureRequest) -> dict:
 
     pathway_panel = []
     all_contras = []
+    seen_contras: set[tuple[str, str]] = set()
     for p in pathways:
         drugs = _drug_candidates_for_pathway(p["id"], disease)
         ayur = _ayurvedic_candidates_for_pathway(p["id"], disease, req.patient_context)
         for a in ayur:
             for c in a["triggered_contraindications"]:
+                key = (a["name"], c["context"])
+                if key in seen_contras:
+                    continue
+                seen_contras.add(key)
                 all_contras.append({"compound": a["name"], **c})
         pathway_panel.append({
             **p,
@@ -640,6 +645,32 @@ async def autocure_rationale(req: AutoCureRequest) -> dict:
             "ayurvedic_candidates": ayur,
             "candidate_count": len(drugs) + len(ayur),
         })
+
+    # Off-list contraindications: compounds patients commonly ask about that
+    # are CONTRAINDICATED for this disease even though they're not in our
+    # candidate matrix. The Ashwagandha-in-SLE case lives here.
+    pregnant = bool(req.patient_context.get("pregnant"))
+    hashimotos = bool(req.patient_context.get("hashimotos"))
+    hepatic = bool(req.patient_context.get("hepatic_dysfunction"))
+    for a in AYURVEDIC_COMPOUNDS:
+        for c in a["contraindications"]:
+            ctx = c["context"].lower()
+            triggered = False
+            if disease == "SLE" and ("sle" in ctx or "lupus" in ctx):
+                triggered = True
+            elif hashimotos and "hashimoto" in ctx:
+                triggered = True
+            elif pregnant and "pregnan" in ctx:
+                triggered = True
+            elif hepatic and "hepatic" in ctx:
+                triggered = True
+            if not triggered:
+                continue
+            key = (a["name"], c["context"])
+            if key in seen_contras:
+                continue
+            seen_contras.add(key)
+            all_contras.append({"compound": a["name"], **c})
 
     ifn = _compute_ifn_score(req.ifn_expression)
     wedges = _matched_research_wedges(disease)
