@@ -2,113 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import NavAuth from "./NavAuth";
 
 // PRD §3: focus must be structurally visible.
-// IndoPGx is the spearhead. /demo + /pilot + /for-labs + /methods are the
-// supporting CTAs. The rest of the modules collapse into a "Modules" dropdown
-// so the page no longer reads "20 modules, flat" to investors.
-
-interface ModuleLink {
-  href: string;
-  label: string;
-  india?: boolean;
-  hot?: boolean;
-  group: "Flagship India modules" | "Onco / repurpose" | "Patient / vision" | "Reasoning / search" | "Reference";
-  sub?: string;
-}
-
-const MODULES: ModuleLink[] = [
-  // Flagship India modules (proof the engine generalizes)
-  { href: "/autocure",          label: "AutoCure",      india: true, hot: true, group: "Flagship India modules",
-    sub: "Pathway-mechanism therapeutic rationale + contraindication safety" },
-  { href: "/tb-differential",   label: "TB Differential",india: true, hot: true, group: "Flagship India modules",
-    sub: "Safety gate before any autoimmune scoring" },
-  { href: "/autoimmune",        label: "IndiaAuto",     india: true, hot: true, group: "Flagship India modules",
-    sub: "HLA atlas + Ayurvedic immuno overlay" },
-  { href: "/ayurbridge",        label: "AyurBridge",    india: true, hot: true, group: "Flagship India modules",
-    sub: "Phytochemical safety brief — CDSCO/AYUSH ready" },
-  { href: "/epionco",           label: "EpiOnco",       india: true, hot: true, group: "Flagship India modules",
-    sub: "Tumour Ability Score with India delta" },
-
-  // Onco / repurpose
-  { href: "/oncorepurpose",     label: "OncoRepurpose", hot: true, group: "Onco / repurpose",
-    sub: "Cancer-specific repurposing candidates" },
-  { href: "/repurpose",         label: "Repurpose",     group: "Onco / repurpose",
-    sub: "General drug repurposing engine" },
-  { href: "/pedonco",           label: "PediOncoPGx",   india: true, hot: true, group: "Onco / repurpose",
-    sub: "Pediatric oncology PGx + dosing" },
-  { href: "/blastprofiler",     label: "BlastProfiler", hot: true, group: "Onco / repurpose",
-    sub: "Leukemia subtype profiler" },
-
-  // Patient / vision
-  { href: "/twin",              label: "Twin",          group: "Patient / vision",
-    sub: "Patient digital twin profile" },
-  { href: "/vision",            label: "Vision",        group: "Patient / vision",
-    sub: "Medical image analysis" },
-  { href: "/rare",              label: "Rare Disease",  hot: true, group: "Patient / vision",
-    sub: "Indian rare disease workup" },
-
-  // Reasoning / search
-  { href: "/query",             label: "Query",         group: "Reasoning / search",
-    sub: "Free-form graph-grounded query" },
-  { href: "/hypothesis",        label: "Hypothesis",    group: "Reasoning / search",
-    sub: "Hypothesis generation" },
-  { href: "/synergy",           label: "Synergy",       group: "Reasoning / search",
-    sub: "Drug-drug synergy reasoning" },
-  { href: "/search",            label: "Search",        group: "Reasoning / search",
-    sub: "Graph search" },
-  { href: "/batch",             label: "Batch",         group: "Reasoning / search",
-    sub: "Batch processing" },
-
-  // Reference
-  { href: "/herbcheck",         label: "HerbCheck",     india: true, hot: true, group: "Reference",
-    sub: "Live herb-drug interaction (192 MAMMAL DTI)" },
-  { href: "/validate",          label: "Ayurveda",      india: true, group: "Reference",
-    sub: "Classical formulation validation" },
-  { href: "/pgx",               label: "PGx panel",     india: true, hot: true, group: "Reference",
-    sub: "Full 61-variant technical panel" },
-  { href: "/pgx-api",           label: "PGx API docs",  india: true, hot: true, group: "Reference",
-    sub: "API reference for IndoPGx /pgx/check" },
-  { href: "/pharmacogenomics",  label: "PGx overview",  india: true, group: "Reference",
-    sub: "Pharmacogenomics landing" },
-  { href: "/api-docs",          label: "API",           group: "Reference",
-    sub: "All API endpoints" },
-  { href: "/graph",             label: "Graph",         group: "Reference",
-    sub: "Knowledge graph visualisation" },
-  { href: "/alerts",            label: "Alerts",        group: "Reference",
-    sub: "Patient alerts" },
-];
-
-const MODULE_GROUP_ORDER: ModuleLink["group"][] = [
-  "Flagship India modules",
-  "Onco / repurpose",
-  "Patient / vision",
-  "Reasoning / search",
-  "Reference",
-];
+// IndoPGx is the spearhead. /demo + /pilot + /modules + /for-labs + /methods
+// are the supporting CTAs. The full 26-module catalogue lives at /modules
+// (canonical explore surface) — clean linear nav, no auto-closing dropdown.
 
 export default function NavBar() {
   const pathname = usePathname() || "/";
-  const [modulesOpen, setModulesOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-
-  // Close modules dropdown on route change
-  useEffect(() => { setModulesOpen(false); }, [pathname]);
-
-  // Click-outside
-  useEffect(() => {
-    if (!modulesOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setModulesOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [modulesOpen]);
-
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
     <nav style={{
@@ -170,68 +75,8 @@ export default function NavBar() {
             Start a pilot
           </Link>
 
-          {/* Demo */}
-          <Link href="/demo" style={navTextStyle(isActive("/demo"))}>Demo</Link>
-
-          {/* Modules dropdown */}
-          <div ref={dropdownRef} style={{ position: "relative" }}>
-            <button
-              onClick={() => setModulesOpen((v) => !v)}
-              style={{
-                ...navTextStyle(false),
-                background: modulesOpen ? "var(--surface-2)" : "transparent",
-                color: modulesOpen ? "var(--text-1)" : "var(--text-2)",
-                cursor: "pointer", border: "none",
-                display: "flex", alignItems: "center", gap: 4,
-              }}
-            >
-              Modules <span style={{ fontSize: 9, opacity: 0.7 }}>{modulesOpen ? "▴" : "▾"}</span>
-            </button>
-            {modulesOpen && (
-              <div style={{
-                position: "absolute", top: "calc(100% + 6px)", right: 0,
-                width: 720, maxWidth: "92vw", maxHeight: "70vh", overflowY: "auto",
-                background: "var(--surface)", border: "1px solid var(--border)",
-                borderRadius: 12, boxShadow: "0 12px 40px rgba(0,0,0,0.4)",
-                padding: 18, zIndex: 100,
-              }}>
-                <div style={{ fontSize: 11, color: "var(--text-3)", letterSpacing: "0.06em", marginBottom: 12 }}>
-                  PROOF THE ENGINE GENERALIZES — {MODULES.length} MODULES
-                </div>
-                {MODULE_GROUP_ORDER.map((group) => {
-                  const items = MODULES.filter((m) => m.group === group);
-                  return (
-                    <div key={group} style={{ marginBottom: 16 }}>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "var(--teal)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>
-                        {group}
-                      </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
-                        {items.map((m) => (
-                          <Link key={m.href} href={m.href} style={{
-                            padding: "8px 10px", borderRadius: 8, textDecoration: "none",
-                            background: isActive(m.href) ? "var(--surface-2)" : "transparent",
-                            border: "1px solid transparent",
-                            transition: "all 0.15s",
-                          }}
-                            className="hover:bg-[var(--surface-2)]"
-                          >
-                            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 2 }}>
-                              {m.hot && <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--cyan)", flexShrink: 0 }} />}
-                              {m.india && !m.hot && <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--saffron)", flexShrink: 0 }} />}
-                              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>{m.label}</span>
-                            </div>
-                            {m.sub && <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.4 }}>{m.sub}</div>}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Right-side persistent */}
+          <Link href="/demo"     style={navTextStyle(isActive("/demo"))}>Demo</Link>
+          <Link href="/modules"  style={navTextStyle(isActive("/modules"))}>Modules</Link>
           <Link href="/for-labs" style={navTextStyle(isActive("/for-labs"))}>For Labs</Link>
           <Link href="/methods"  style={navTextStyle(isActive("/methods"))}>Methods</Link>
         </div>
