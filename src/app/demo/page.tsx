@@ -93,8 +93,8 @@ const SHOWCASES: Showcase[] = [
       { label: "CPIC 2022",    detail: "Antiplatelet guideline — *2 carriers: switch to prasugrel/ticagrelor" },
       { label: "Ind. Heart J.", detail: "Stent thrombosis rates by CYP2C19 genotype, AIIMS series" },
     ],
-    deepLink: "/pgx",
-    deepLinkLabel: "Open IndoPGx (55 variants) →",
+    deepLink: "/indopgx",
+    deepLinkLabel: "Open IndoPGx product page →",
     pmids: ["22020762", "35034941"],
   },
   {
