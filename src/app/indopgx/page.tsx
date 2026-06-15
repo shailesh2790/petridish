@@ -384,9 +384,32 @@ export default function IndoPGxPage() {
           </div>
         </section>
 
+        {/* Trust documentation panel — for data-room visitors */}
+        <section style={{ marginTop: 30 }}>
+          <div className="section-label" style={{ marginBottom: 12 }}>Trust documentation</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
+            {[
+              { href: "/api-reference", title: "API reference",       desc: "Endpoints · request/response schema · curl + Python + JS examples · rate limits." },
+              { href: "/licensing",     title: "Dependency licensing", desc: "Every shipped dependency · commercial-use status verified · non-commercial firewalled." },
+              { href: "/data",          title: "Indian data layer",    desc: "The moat · sources · IndiGen commercial licensing status disclosed openly." },
+              { href: "/status",        title: "Engine status",        desc: "Live API version · SLA targets · audit-log policy · grounding-contract enforcement." },
+              { href: "/methods",       title: "Live data state",      desc: "Graph counts straight from /api/stats — gaps disclosed." },
+            ].map((t) => (
+              <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
+                <div style={{ padding: 16, background: "var(--surface-2)", borderRadius: 10, border: "1px solid var(--border)", height: "100%" }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", marginBottom: 6 }}>
+                    {t.title} <span style={{ fontSize: 10, color: "var(--text-3)" }}>↗</span>
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.55 }}>{t.desc}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Honest line at the bottom */}
-        <div style={{ marginTop: 20, fontSize: 11, color: "var(--text-3)", textAlign: "center" }}>
-          Decision-support positioning, not a medical device claim.
+        <div style={{ marginTop: 24, fontSize: 11, color: "var(--text-3)", textAlign: "center" }}>
+          Decision-support positioning, not a medical device claim. v1.1.0 · CPIC-2024 corpus.
         </div>
       </div>
     </main>
