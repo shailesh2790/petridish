@@ -77,7 +77,7 @@ const MODULES: ModuleEntry[] = [
     sub: "IndoPGx /pgx/check + /pgx/batch_csv full schema, examples, rate limits." },
   { href: "/licensing",      label: "Licensing",       hot: true, group: "Reference",
     sub: "Dependency licensing decision matrix · non-commercial firewall · pending licenses disclosed." },
-  { href: "/data",           label: "Indian data layer", india: true, hot: true, group: "Reference",
+  { href: "/data-layer",     label: "Indian data layer", india: true, hot: true, group: "Reference",
     sub: "The moat · IndiGen / IGVDB / DATRI / GenomeAsia status · pending CSIR-IGIB commercial licensing." },
   { href: "/status",         label: "Status & SLA",    hot: true, group: "Reference",
     sub: "Live engine status · API version · SLA targets · audit-log policy · grounding contract." },

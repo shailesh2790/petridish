@@ -296,7 +296,7 @@ export default function ApiReferencePage() {
         {/* Sister CTAs */}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link href="/licensing" style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Dependency licensing →</button></Link>
-          <Link href="/data"      style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
+          <Link href="/data-layer" style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
           <Link href="/status"    style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Engine status →</button></Link>
           <Link href="/pilot"     style={{ textDecoration: "none" }}><button className="btn-primary" style={{ padding: "9px 16px", fontSize: 13 }}>Start a pilot →</button></Link>
         </div>

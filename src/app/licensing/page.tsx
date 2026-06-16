@@ -204,7 +204,7 @@ export default function LicensingPage() {
 
         {/* Sister CTAs */}
         <div style={{ marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link href="/data"          style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
+          <Link href="/data-layer"    style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
           <Link href="/api-reference" style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>API reference →</button></Link>
           <Link href="/status"        style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Engine status →</button></Link>
           <Link href="/methods"       style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Live data state (/methods) →</button></Link>

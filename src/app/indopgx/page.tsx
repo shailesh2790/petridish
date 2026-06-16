@@ -391,7 +391,7 @@ export default function IndoPGxPage() {
             {[
               { href: "/api-reference", title: "API reference",       desc: "Endpoints · request/response schema · curl + Python + JS examples · rate limits." },
               { href: "/licensing",     title: "Dependency licensing", desc: "Every shipped dependency · commercial-use status verified · non-commercial firewalled." },
-              { href: "/data",          title: "Indian data layer",    desc: "The moat · sources · IndiGen commercial licensing status disclosed openly." },
+              { href: "/data-layer",    title: "Indian data layer",    desc: "The moat · sources · IndiGen commercial licensing status disclosed openly." },
               { href: "/status",        title: "Engine status",        desc: "Live API version · SLA targets · audit-log policy · grounding-contract enforcement." },
               { href: "/methods",       title: "Live data state",      desc: "Graph counts straight from /api/stats — gaps disclosed." },
             ].map((t) => (

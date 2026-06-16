@@ -169,7 +169,7 @@ export default function StatusPage() {
               ))}
             </ul>
             <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 10 }}>
-              Full Indian data layer state at <Link href="/data" style={{ color: "var(--saffron)" }}>/data</Link>.
+              Full Indian data layer state at <Link href="/data-layer" style={{ color: "var(--saffron)" }}>/data-layer</Link>.
               Dependency licensing at <Link href="/licensing" style={{ color: "var(--saffron)" }}>/licensing</Link>.
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function StatusPage() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link href="/api-reference" style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>API reference →</button></Link>
           <Link href="/licensing"     style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Dependency licensing →</button></Link>
-          <Link href="/data"          style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
+          <Link href="/data-layer"    style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>Indian data layer →</button></Link>
           <Link href="/pilot"         style={{ textDecoration: "none" }}><button className="btn-primary" style={{ padding: "9px 16px", fontSize: 13 }}>Start a pilot →</button></Link>
         </div>
       </div>
