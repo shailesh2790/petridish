@@ -118,6 +118,30 @@ const TRACKS: Track[] = [
     output: "First systematic Indian herb-PGx-drug interaction atlas. AYUSH ministry / NMPB grant submission + 2 first-author papers (in vitro + in silico).",
     timeline: "16–24 weeks to atlas v1",
   },
+  {
+    badge: "Track 6 · Indian immunopeptidomics partnership",
+    badgeClass: "badge-purple",
+    title: "Generate the proprietary Indian immunopeptidome — the durable autoimmune moat",
+    pitch:
+      "Mass-spec immunopeptidomics (eluted ligands from Indian HLA-typed cells) is THE durable moat for India autoimmune AI — it cannot be replicated without Indian samples and it improves every prediction layer (per autoimmune_protein_deep_research.md §10 Phase 4). PetriDish has the computational engine and Protein Atlas curated knowledge layer. We need a wet-lab partner.",
+    weBring: [
+      "Protein Atlas curated knowledge layer (autoantigens with PTM, mimicry maps, open wedges)",
+      "Pan-allele peptide-MHC presentation pipeline (MHCflurry / ESMCBA — commercial-clean)",
+      "Indian HLA frequency context (IndiGen + DATRI + published cohorts)",
+      "Computational follow-on: present-peptidome × autoantigen prediction × mimicry screen",
+      "Public dataset published as Cell / Nature Immunology / Nature Methods candidate",
+      "Co-authorship · no IP claim on samples",
+    ],
+    youBring: [
+      "HLA immunoprecipitation + mass-spec from 100–300 Indian donors (top-5 frequency HLA-DR + HLA-B alleles)",
+      "Wet-lab capacity (immunology / proteomics core)",
+      "Senior PI position",
+      "Ethics committee + DCGI study approval",
+      "Sample collection logistics",
+    ],
+    output: "First public Indian immunopeptidome dataset. Cell / Nat Immunol / Nat Methods submission. DST-SERB + ICMR + private foundation grant fit. Permanent proprietary moat for downstream Indian autoimmune AI.",
+    timeline: "6–12 months to v1 dataset",
+  },
 ];
 
 const USE_CASES = [

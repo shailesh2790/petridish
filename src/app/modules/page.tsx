@@ -29,6 +29,8 @@ const MODULES: ModuleEntry[] = [
     sub: "Phytochemical safety brief PDF. CDSCO / AYUSH ministry / hospital P&T-ready." },
   { href: "/epionco",        label: "EpiOnco",         india: true, hot: true, group: "Flagship India modules",
     sub: "Tumour Ability Score with India epigenetic delta. 50 curated epifactors + 3 documented India signatures." },
+  { href: "/protein-atlas",  label: "Protein Atlas",   india: true, hot: true, group: "Flagship India modules",
+    sub: "Autoimmunity as protein recognition. HLA × autoantigen × molecular mimicry × 5 open research wedges. Pharma autoimmune-pipeline & immunopeptidomics partnership surface." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",

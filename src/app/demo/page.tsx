@@ -98,6 +98,32 @@ const SHOWCASES: Showcase[] = [
     pmids: ["22020762", "35034941"],
   },
   {
+    id: "protein-atlas",
+    badge: "Protein Atlas",
+    badgeClass: "badge-purple",
+    title: "RA patient · classical anti-CCP2 panel negative, India HLA-DRB1*04:05",
+    subtitle: "PetriDish surfaces the citrullinated PAD4 peptides Western panels miss",
+    wedge:
+      "Autoimmunity is end-to-end a protein-recognition problem. HLA presents → TCR reads → autoantibody attacks. The shared-epitope hypothesis says HLA-DR binds citrullinated self-peptides — but Roudier et al. binding assays show DR binds PAD4 peptides instead (hapten-carrier model). Neither model has been computed across Indian HLA haplotypes. Indian RA cohorts with DRB1*04:05 — a Western-invisible South Indian risk allele — may need a different citrullinated autoantigen panel than anti-CCP2.",
+    story:
+      "Most autoimmune CDSS tools list HLA risk alleles. PetriDish Protein Atlas surfaces what they present at the peptide level — ranked citrullinated autoantigen candidates (vimentin, fibrinogen, α-enolase, type II collagen, PAD4 itself), with PTM annotations and the SE-binding controversy explicit. Plus mimicry candidates for India's pathogen burden (dengue → vimentin, CHIKV → type II collagen, TB → anti-CCP transient positivity). Plus 5 fundable open research wedges. Computation collapses discovery from years to weeks — does not replace wet-lab validation.",
+    metrics: [
+      { label: "Protein-recognition layers", value: "5", emphasis: true },
+      { label: "Curated autoantigens", value: "16" },
+      { label: "Mimicry pathogens", value: "5 India" },
+      { label: "Open research wedges", value: "5" },
+    ],
+    evidence: [
+      { label: "Roudier 2018",  detail: "Hapten-carrier model: SE binds PAD4, not citrullinated fibrinogen" },
+      { label: "MyEIRA Indian",  detail: "DRB1*04:05 is Indian RA risk allele invisible to Western GWAS" },
+      { label: "PMID 32152506",  detail: "Dengue → human self-protein cross-reactivity in India" },
+      { label: "PMID 39820210",  detail: "Citrullinated PAD4 P22/P60 as RA-specific B-cell epitopes (2025)" },
+    ],
+    deepLink: "/protein-atlas",
+    deepLinkLabel: "Open Protein Atlas →",
+    pmids: ["32152506", "39820210"],
+  },
+  {
     id: "autocure-sle-ashwagandha",
     badge: "AutoCure",
     badgeClass: "badge-purple",
