@@ -1899,6 +1899,7 @@ from api.autoimmune import router as autoimmune_router  # noqa: E402
 from api.tb_differential import router as tb_diff_router  # noqa: E402
 from api.autocure import router as autocure_router  # noqa: E402
 from api.protein_atlas import router as protein_atlas_router  # noqa: E402
+from api.indovar import router as indovar_router  # noqa: E402
 app.include_router(patient_router)
 app.include_router(pgx_router)
 app.include_router(rare_router)
@@ -1906,6 +1907,7 @@ app.include_router(autoimmune_router)
 app.include_router(tb_diff_router)
 app.include_router(autocure_router)
 app.include_router(protein_atlas_router)
+app.include_router(indovar_router)
 
 
 # ---------------------------------------------------------------------------

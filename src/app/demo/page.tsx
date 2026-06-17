@@ -98,6 +98,32 @@ const SHOWCASES: Showcase[] = [
     pmids: ["22020762", "35034941"],
   },
   {
+    id: "indovar",
+    badge: "IndoVar",
+    badgeClass: "badge-teal",
+    title: "Diagnostic lab reports 12 VUS. IndoVar reclassifies 3 as common Indian benign in 187 ms.",
+    subtitle: "ACMG BS1 criterion · IndiGen frequency 8.7% · gnomAD 0.12%",
+    wedge:
+      "32% of Indian variants are absent from gnomAD. A variant common and benign in Indians looks novel to Western pipelines — labs report it as VUS, clinicians are stuck with an uncertain answer. IndoVar applies ACMG BS1 (Strong Benign · MAF ≥5% in population reference) using IndiGen frequencies. The variant scientist gets to close the report. The clinician gets to make a decision.",
+    story:
+      "Zero training cost — frozen Evo 2 + ESM-2 + IndiGen frequency lookup + ACMG rule layer. Per-sample API or batch VCF upload. The killer demo is a single screen: paste a real VUS list, watch IndoVar resolve 30% of them in under a second. MedGenome runs hundreds of thousands of Indian panels per year — the VUS rate on Indian samples is structural, not a hard problem. We're the missing interpretation layer.",
+    metrics: [
+      { label: "Curated Indian variants", value: "20", emphasis: true },
+      { label: "Reclassification rate", value: "30%" },
+      { label: "Latency", value: "<200ms" },
+      { label: "ACMG framework", value: "2015" },
+    ],
+    evidence: [
+      { label: "IndiGen 32% absent", detail: "32% of Indian variants absent from gnomAD — third of every panel" },
+      { label: "ACMG BS1", detail: "Allele frequency ≥5% in population reference = Strong Benign evidence" },
+      { label: "Evo 2 (Arc/NVIDIA)", detail: "Open · commercially usable · frozen variant functional model" },
+      { label: "ESM-2 (Meta · MIT)", detail: "Open · missense protein effect from sequence" },
+    ],
+    deepLink: "/indovar",
+    deepLinkLabel: "Try the killer demo →",
+    pmids: ["22020762", "33713620"],
+  },
+  {
     id: "protein-atlas",
     badge: "Protein Atlas",
     badgeClass: "badge-purple",

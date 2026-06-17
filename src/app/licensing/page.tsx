@@ -85,6 +85,20 @@ const ROWS: DependencyRow[] = [
     status: "Production · Commercial OK", in_shipped_product: false,
     notes: "Planned integration for Protein Atlas Layer 3 (autoantigens) when real-time inference layer ships." },
 
+  // IndoVar-specific entries
+  { asset: "ACMG/AMP Variant Interpretation Standards", category: "Classification framework", purpose: "ACMG-2015 BS1/BA1/PM2/PP3/BP4 rule logic for IndoVar reclassification",
+    license: "Public standard",
+    status: "Production · Commercial OK", in_shipped_product: true,
+    notes: "Public clinical-genomics standard. IndoVar applies as the decision-support framework." },
+  { asset: "gnomAD v4", category: "Western baseline reference", purpose: "Reference allele frequencies that IndoVar compares against",
+    license: "Open · MIT",
+    status: "Production · Commercial OK", in_shipped_product: true,
+    notes: "The Western baseline IndoVar improves on. Critical reference for BS1 reclassification logic." },
+  { asset: "ClinVar (NCBI)", category: "Variant database", purpose: "Existing clinical-significance calls that IndoVar concords with or reclassifies",
+    license: "Open · public domain (NIH)",
+    status: "Production · Commercial OK", in_shipped_product: true,
+    notes: "ClinVar is the existing baseline IndoVar concords with or reclassifies when Indian frequency justifies." },
+
   // Research lane — NEVER in shipped product
   { asset: "AlphaFold3 (DeepMind)", category: "Structure / TCR-pMHC", purpose: "Best HLA-peptide-TCR structural model — research papers and validation only",
     license: "Non-commercial server + weights",

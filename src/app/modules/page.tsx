@@ -31,6 +31,8 @@ const MODULES: ModuleEntry[] = [
     sub: "Tumour Ability Score with India epigenetic delta. 50 curated epifactors + 3 documented India signatures." },
   { href: "/protein-atlas",  label: "Protein Atlas",   india: true, hot: true, group: "Flagship India modules",
     sub: "Autoimmunity as protein recognition. HLA × autoantigen × molecular mimicry × 5 open research wedges. Pharma autoimmune-pipeline & immunopeptidomics partnership surface." },
+  { href: "/indovar",        label: "IndoVar",         india: true, hot: true, group: "Flagship India modules",
+    sub: "India-calibrated variant interpretation. ACMG/AMP framework + IndiGen frequencies + frozen foundation models. Reclassifies VUS to Likely Benign when common in Indians. Diagnostic lab revenue wedge." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",

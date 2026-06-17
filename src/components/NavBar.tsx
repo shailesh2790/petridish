@@ -62,6 +62,21 @@ export default function NavBar() {
             IndoPGx
           </Link>
 
+          {/* IndoVar — second commercial spearhead (lab VUS reclassification) */}
+          <Link href="/indovar" style={{
+            padding: "7px 14px",
+            borderRadius: 8,
+            border: `1.5px solid ${isActive("/indovar") ? "var(--teal)" : "rgba(0,191,165,0.45)"}`,
+            background: isActive("/indovar") ? "var(--teal-dim)" : "transparent",
+            color: "var(--teal)",
+            fontSize: 13, fontWeight: 700, textDecoration: "none",
+            whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 6,
+            transition: "all 0.15s",
+          }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--teal)", animation: "pulse-glow 2s infinite" }} />
+            IndoVar
+          </Link>
+
           {/* Pilot */}
           <Link href="/pilot" style={{
             padding: "7px 14px",
