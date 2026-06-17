@@ -265,7 +265,13 @@ def _acmg_classify(af_india: float, af_gnomad: float, af_gnomad_sas: Optional[fl
     is_known_vus = clinvar_lc == "vus"
 
     # Classification logic
-    if is_known_pathogenic and "BS1 (India MAF ≥5%)" not in criteria:
+    # Special case: pathogenic-but-population-enriched (HbS, HbE, G6PD A- in
+    # specific regional belts). High Indian carrier rate does NOT make these
+    # benign — population-enriched pathogenic variants get their own bucket.
+    if is_known_pathogenic and "BS1 (India MAF ≥5%)" in criteria:
+        classification = "Pathogenic · India regional hotspot (population-enriched pathogenic — NOT benign)"
+        confidence = "high"
+    elif is_known_pathogenic:
         classification = "Pathogenic (ClinVar)"
         confidence = "high"
     elif is_known_drug_response:
