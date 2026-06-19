@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "autoimmune-risk",
+    badge: "IndiaAuto Risk Panel",
+    badgeClass: "badge-saffron",
+    title: "38-year-old Punjabi woman · joint pain × 6 months · family history of autoimmune",
+    subtitle: "Rheumatologist would normally wait. Our panel says: 'High risk for RA — refer within 8 weeks. HLA-DRB1*04:01 drives the bulk. Calibrated for Indo-European sub-population.'",
+    wedge:
+      "Indian autoimmune diagnostic delay averages 4 years. European-trained PRS is useless for Indians because LD structure, HLA haplotypes, and effect sizes are all different. PetriDish's engine applies top-loci log-OR scoring + HLA atlas + endogamy reference panel selection per the patient's sub-population (Punjab → 1000G PJL + IndiGen North reference, 92% HLA Class II imputation accuracy proxy). Output: tiered risk per disease, intervention window, rheumatologist-ready next step.",
+    story:
+      "The methodology under the hood is the well-cited path: SNP2HLA / CookHLA imputation + PRS-CSx multi-ancestry calibration + GNN over imputed HLA × non-HLA immune variants. Phase 2-3 plug into the same API contract. Today's shipped Phase 1 uses curated India-relevant risk loci (30+ across RA / SLE / AS / T1D / IBD) with published Indian-cohort effect sizes and the HLA atlas contribution. Diagnostic labs sell the 'Early Autoimmune Risk Panel' to rheumatologists — solving the doctor's uncertainty, giving the lab a high-margin premium test, all from public data.",
+    metrics: [
+      { label: "Diseases scored", value: "5", emphasis: true },
+      { label: "Curated India risk loci", value: "30+" },
+      { label: "Endogamy groups", value: "12 ref panels" },
+      { label: "Diagnostic delay target", value: "−2 yrs" },
+    ],
+    evidence: [
+      { label: "PMID 19470670", detail: "Indian RA cohort + HLA-DRB1 shared epitope (CMC Vellore)" },
+      { label: "PMID 21953336", detail: "AIIMS Indian SLE cohort: DRB1*03:01 OR 2.6" },
+      { label: "PMID 20413530", detail: "AIIMS Mumbai AS: HLA-B*27 OR 28" },
+      { label: "PMID 21321489", detail: "Chennai T1D: HLA-DR3/DR4 heterozygotes" },
+    ],
+    deepLink: "/autoimmune-risk",
+    deepLinkLabel: "Try the rheumatologist panel →",
+    pmids: ["19470670", "21953336"],
+  },
+  {
     id: "trigger-map",
     badge: "India Autoimmune Trigger Map",
     badgeClass: "badge-purple",

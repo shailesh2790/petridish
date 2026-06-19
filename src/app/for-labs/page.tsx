@@ -142,6 +142,29 @@ const TRACKS: Track[] = [
     output: "First public Indian immunopeptidome dataset. Cell / Nat Immunol / Nat Methods submission. DST-SERB + ICMR + private foundation grant fit. Permanent proprietary moat for downstream Indian autoimmune AI.",
     timeline: "6–12 months to v1 dataset",
   },
+  {
+    badge: "Track 7 · UK Biobank SAS subset + Indian autoimmune validation",
+    badgeClass: "badge-teal",
+    title: "Validate PetriDish's HLA-imputation × India-calibrated PRS engine — zero wet lab needed",
+    pitch:
+      "The cleanest validation cohort for the IndiaAuto Risk Panel exists today, in public: the UK Biobank South Asian subset (~50,000 individuals with both genotype data and clinical phenotypes). Run the Phase 2 SNP2HLA + PRS-CSx pipeline on their genomes, compare predictions to documented RA / SLE / AS / T1D / IBD diagnoses. No clinical access. No wet lab. The unlock is a UK Biobank Researcher application + ~3 months compute.",
+    weBring: [
+      "Phase 1 curated risk-loci engine (live now)",
+      "Phase 2 SNP2HLA / CookHLA pipeline scaffold — South Asian reference panel build",
+      "Phase 2 PRS-CSx multi-ancestry calibration pipeline",
+      "Phase 3 GNN training infrastructure",
+      "Validation paper drafting + figure generation",
+      "Co-authorship · no IP claim on UKB data",
+    ],
+    youBring: [
+      "UK Biobank Researcher account (~6-8 week application — we draft it)",
+      "Wet/dry-lab PI with sponsorship eligibility (IISc / NCBS / IIIT-D / TIFR)",
+      "Computational geneticist collaborator (PRS-CSx familiarity helpful)",
+      "Optional: Indian rheumatology cohort with HLA typing for the final validation step",
+    ],
+    output: "PetriDish's risk panel becomes the first validated India-calibrated autoimmune PRS published. Target: Nature Genetics / European J of Human Genetics / Genome Medicine. BIRAC + DBT grant fit. Converts the Phase 1 curated engine into a published, validated, defensible product.",
+    timeline: "4-6 months to validation paper (assuming UKB approval lands)",
+  },
 ];
 
 const USE_CASES = [

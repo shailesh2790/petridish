@@ -35,6 +35,8 @@ const MODULES: ModuleEntry[] = [
     sub: "India-calibrated variant interpretation. ACMG/AMP framework + IndiGen frequencies + frozen foundation models. Reclassifies VUS to Likely Benign when common in Indians. Diagnostic lab revenue wedge." },
   { href: "/trigger-map",    label: "Trigger Map",     india: true, hot: true, group: "Flagship India modules",
     sub: "India Autoimmune Trigger Map. Pick HLA + infection → ranked pathogen-peptide → self-peptide mimicry candidates. Dengue · CHIKV · Strep · TB · Typhoid · EBV. The in-silico flagship; bioRxiv preprint candidate." },
+  { href: "/autoimmune-risk", label: "Autoimmune Risk Panel", india: true, hot: true, group: "Flagship India modules",
+    sub: "Clinical Decision Support for Rheumatology. HLA Imputation + India-calibrated PRS scaffold. Compress the 4-year diagnostic delay. Phase 1 live; Phase 2 SNP2HLA + PRS-CSx (~3-5 weeks)." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",
