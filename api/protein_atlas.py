@@ -788,10 +788,28 @@ async def trigger_map(req: TriggerMapRequest) -> dict:
 
     candidates.sort(key=lambda x: -x["combined_score"])
 
-    # Group by target tissue for the killer-line copy generation
+    # Group by target tissue for the per-row display
     tissue_groups: dict[str, list[dict]] = {}
     for c in candidates:
         tissue_groups.setdefault(c["target_tissue"], []).append(c)
+
+    # Group by tissue FAMILY for the killer-line copy. Joint-related labels
+    # (Synovium / Joint cartilage / Synovium / joint capsule) collapse to
+    # "joints"; nuclear-related to "nuclear self-antigens"; etc.
+    def _tissue_family(t: str) -> str:
+        tl = t.lower()
+        if any(k in tl for k in ["joint", "synovi", "cartilage"]): return "joints"
+        if any(k in tl for k in ["nuclear", "chromatin"]): return "nuclear self-antigens"
+        if any(k in tl for k in ["kidney", "renal"]): return "kidney"
+        if any(k in tl for k in ["myocard", "cardiac"]): return "heart muscle"
+        if any(k in tl for k in ["basal", "cns", "myelin", "brain"]): return "central nervous system"
+        if "platelet" in tl: return "platelets"
+        if "salivary" in tl: return "salivary glands"
+        return tl
+
+    family_groups: dict[str, list[dict]] = {}
+    for c in candidates:
+        family_groups.setdefault(_tissue_family(c["target_tissue"]), []).append(c)
 
     # Disease frequencies
     disease_counts: dict[str, int] = {}
@@ -799,16 +817,16 @@ async def trigger_map(req: TriggerMapRequest) -> dict:
         disease_counts[c["candidate_disease"]] = disease_counts.get(c["candidate_disease"], 0) + 1
     top_disease = max(disease_counts, key=disease_counts.get) if disease_counts else None
 
-    # Killer line generation (§7)
+    # Killer line generation (§7) — uses tissue family for the headline
     killer_line = None
     if candidates:
-        top_tissue, top_tissue_peptides = max(tissue_groups.items(), key=lambda x: len(x[1]))
-        n = len(top_tissue_peptides)
+        top_family, top_family_peptides = max(family_groups.items(), key=lambda x: len(x[1]))
+        n = len(top_family_peptides)
         where = f" from {req.state_or_population}" if req.state_or_population else ""
         killer_line = (
             f"In a person with {req.hla_allele}{where}, these {n} {pathogen_canonical} "
-            f"peptides mimic self-proteins in the {top_tissue.lower()} — "
-            f"a candidate molecular trigger for {top_disease or 'autoimmune disease'} "
+            f"peptides mimic self-proteins in the {top_family} — "
+            f"a candidate molecular trigger for {(top_disease or 'autoimmune disease').replace('_', ' ')} "
             f"after {pathogen_canonical.lower()} infection."
         )
 
