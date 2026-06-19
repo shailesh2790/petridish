@@ -33,6 +33,8 @@ const MODULES: ModuleEntry[] = [
     sub: "Autoimmunity as protein recognition. HLA × autoantigen × molecular mimicry × 5 open research wedges. Pharma autoimmune-pipeline & immunopeptidomics partnership surface." },
   { href: "/indovar",        label: "IndoVar",         india: true, hot: true, group: "Flagship India modules",
     sub: "India-calibrated variant interpretation. ACMG/AMP framework + IndiGen frequencies + frozen foundation models. Reclassifies VUS to Likely Benign when common in Indians. Diagnostic lab revenue wedge." },
+  { href: "/trigger-map",    label: "Trigger Map",     india: true, hot: true, group: "Flagship India modules",
+    sub: "India Autoimmune Trigger Map. Pick HLA + infection → ranked pathogen-peptide → self-peptide mimicry candidates. Dengue · CHIKV · Strep · TB · Typhoid · EBV. The in-silico flagship; bioRxiv preprint candidate." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",

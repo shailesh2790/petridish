@@ -299,6 +299,7 @@ export default function ProteinAtlasPage() {
 
         {/* Sister CTAs */}
         <div style={{ marginTop: 26, display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <Link href="/trigger-map"   style={{ textDecoration: "none" }}><button className="btn-primary" style={{ padding: "9px 16px", fontSize: 13 }}>India Trigger Map (peptide picker) →</button></Link>
           <Link href="/autoimmune"    style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>IndiaAuto (HLA atlas) →</button></Link>
           <Link href="/autocure"      style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>AutoCure (therapeutic) →</button></Link>
           <Link href="/for-labs"      style={{ textDecoration: "none" }}><button className="btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>For Labs · Track 6 →</button></Link>

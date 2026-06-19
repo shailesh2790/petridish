@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "trigger-map",
+    badge: "India Autoimmune Trigger Map",
+    badgeClass: "badge-purple",
+    title: "Punjabi patient · HLA-DRB1*04:01 · post-dengue joint pain at 6 months",
+    subtitle: "Trigger Map ranks the 7 dengue peptides that mimic self-proteins in this patient's joints — and names the disease they trigger.",
+    wedge:
+      "India sees 100M+ dengue exposures per year. Post-dengue autoimmunity is documented clinically but has NEVER been mapped computationally at population scale with Indian HLA. PetriDish's Trigger Map fixes that. Pick HLA + infection, get ranked pathogen-peptide → self-peptide mimicry candidates in under a second. Built from open data + frozen foundation models. Zero clinical access. Zero training cost. The artifact that builds the network.",
+    story:
+      "The line that sells it on the screen: 'In a person with HLA-DRB1*04:01 from Punjab, these 7 dengue peptides mimic self-proteins in the joints — a candidate molecular trigger for RA after dengue infection.' That's a sentence no Western variant-interpretation tool can produce. It's an India-first, mechanism-grade, novel discovery — live, demonstrable, public. bioRxiv preprint is the next milestone; collaborators with patient sera invited via /for-labs Track 6. Every candidate cites its PMID. Hypothesis-grade by explicit design — that's the collaborator ask, not a weakness.",
+    metrics: [
+      { label: "Peptide pairs curated", value: "18", emphasis: true },
+      { label: "Pathogens × Indian HLA", value: "6 × 15" },
+      { label: "Candidate diseases", value: "8" },
+      { label: "Target tissues mapped", value: "10+" },
+    ],
+    evidence: [
+      { label: "PMID 27031701", detail: "Post-CHIKV chronic arthritis: 40-60% of Indian cases" },
+      { label: "PMID 32152506", detail: "Dengue → human self-protein cross-reactivity hypothesis" },
+      { label: "PMID 23827489", detail: "Strep M-protein → cardiac myosin (rheumatic carditis)" },
+      { label: "PMID 35025605", detail: "EBV EBNA-1 → Ro60 SLE mimicry — Indian seroprev ~95%" },
+    ],
+    deepLink: "/trigger-map",
+    deepLinkLabel: "Try the killer interaction →",
+    pmids: ["27031701", "32152506"],
+  },
+  {
     id: "tb-differential",
     badge: "TB Differential",
     badgeClass: "badge-red",
