@@ -177,6 +177,7 @@ ENDOGAMY_GROUPS = {
 def _hla_contribution_for_disease(disease: str, patient_hla: list[str]) -> dict:
     """Sum the HLA contribution to disease risk using HLA_ATLAS associations.
     Returns log_OR sum + per-allele detail."""
+    import math
     contribs = []
     log_or_sum = 0.0
     for hla_entry in HLA_ATLAS:
@@ -184,10 +185,7 @@ def _hla_contribution_for_disease(disease: str, patient_hla: list[str]) -> dict:
             if disease in d["name"] or _map_disease_code(d["name"]) == disease:
                 # Check if patient carries this allele
                 if any(_hla_match(p, hla_entry["allele"]) for p in patient_hla):
-                    or_val = d["or"]
-                    log_or = (or_val ** 0.5) if or_val < 1 else (or_val).bit_length() * 0.5
-                    # Use log of OR more honestly
-                    import math
+                    or_val = float(d["or"])
                     log_or = math.log(max(or_val, 0.01))
                     log_or_sum += log_or
                     contribs.append({
