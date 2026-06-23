@@ -34,9 +34,14 @@ export default function IndoPGxPage() {
             auditable to its source.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link href="/pgx" style={{ textDecoration: "none" }}>
+            <Link href="/cobranded" style={{ textDecoration: "none" }}>
               <button className="btn-primary" style={{ padding: "12px 22px", fontSize: 15 }}>
-                Try a dosing check →
+                ⭐ Try the co-branded lab report demo →
+              </button>
+            </Link>
+            <Link href="/pgx" style={{ textDecoration: "none" }}>
+              <button className="btn-ghost" style={{ padding: "12px 22px", fontSize: 15 }}>
+                Quick dosing check
               </button>
             </Link>
             <Link href="/pgx-api" style={{ textDecoration: "none" }}>

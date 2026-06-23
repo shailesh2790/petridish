@@ -37,6 +37,8 @@ const MODULES: ModuleEntry[] = [
     sub: "India Autoimmune Trigger Map. Pick HLA + infection → ranked pathogen-peptide → self-peptide mimicry candidates. Dengue · CHIKV · Strep · TB · Typhoid · EBV. The in-silico flagship; bioRxiv preprint candidate." },
   { href: "/autoimmune-risk", label: "Autoimmune Risk Panel", india: true, hot: true, group: "Flagship India modules",
     sub: "Clinical Decision Support for Rheumatology. HLA Imputation + India-calibrated PRS scaffold. Compress the 4-year diagnostic delay. Phase 1 live; Phase 2 SNP2HLA + PRS-CSx (~3-5 weeks)." },
+  { href: "/cobranded",      label: "Co-Branded Lab Report", india: true, hot: true, group: "Flagship India modules",
+    sub: "THE GTM sales artifact. POST a diplotype → receive a 6-section lab-branded PDF (header · result · India calibration · dosing · rationale · caveats). Free 90-day trial offer with walk-away clause." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",

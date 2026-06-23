@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "cobranded",
+    badge: "Co-Branded Lab Report",
+    badgeClass: "badge-saffron",
+    title: "Diagnostic lab pastes a CYP2C19 *2/*2 genotype → receives a clinician-ready PDF with their logo in 187 ms",
+    subtitle: "This is the artifact. Free 90-day API trial. Walk-away clause. The single demo that converts a lab BD call.",
+    wedge:
+      "Diagnostic labs already running PGx panels generate the raw genotype but ship a bare star-allele report. A cardiologist cannot act on 'CYP2C19 *2/*2' at 2 AM. The IndoPGx co-branded report adds the clinician-ready last mile: India-calibrated dosing guidance, mechanism rationale, multi-hop graph path, PMID citations, audit-logged ID — all under the lab's logo. The India calibration panel (Section 3) showing IndiGen vs gnomAD SAS vs gnomAD global is the differentiator no other Indian PGx tool surfaces.",
+    story:
+      "Per the IndoPGx 90-day GTM playbook §4: this single artifact IS the sales demo. Six sections per spec (header / result / India calibration / dosing / rationale / caveats). Decision-support positioning throughout — no DCGI/CDSCO gating; a lab director can sign an API trial in weeks, no ethics committee, no procurement cycle. Phase 1 wedge gene-drug pairs: CYP2C19 + clopidogrel · NUDT15/TPMT + thiopurines · G6PD + primaquine · CYP2D6 + codeine · CYP2C9 + warfarin. Each gets a regional sub-population breakdown (e.g. G6PD A- runs 27% in WB tribal communities vs 4% national — the lab's clinician sees this on the report).",
+    metrics: [
+      { label: "Report sections", value: "6", emphasis: true },
+      { label: "Latency target", value: "<200ms" },
+      { label: "Gene-drug pairs (Phase 1)", value: "5" },
+      { label: "Trial offer", value: "90 days free" },
+    ],
+    evidence: [
+      { label: "PMID 22020762", detail: "Indian CYP2C19*2 frequency 23% — North Indian CAD cohort" },
+      { label: "PMID 33713620", detail: "NUDT15 c.415C>T at 18% Indians — TMC pediatric ALL" },
+      { label: "PMID 20413530", detail: "G6PD regional Indian frequencies — Odisha/Jharkhand 8-10%" },
+      { label: "CPIC Level 1A", detail: "All 5 wedge gene-drug pairs at strongest evidence grade" },
+    ],
+    deepLink: "/cobranded",
+    deepLinkLabel: "Try the lab demo →",
+    pmids: ["22020762", "33713620"],
+  },
+  {
     id: "autoimmune-risk",
     badge: "IndiaAuto Risk Panel",
     badgeClass: "badge-saffron",

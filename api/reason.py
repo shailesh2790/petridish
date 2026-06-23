@@ -1901,6 +1901,7 @@ from api.autocure import router as autocure_router  # noqa: E402
 from api.protein_atlas import router as protein_atlas_router  # noqa: E402
 from api.indovar import router as indovar_router  # noqa: E402
 from api.autoimmune_risk import router as autoimmune_risk_router  # noqa: E402
+from api.cobranded import router as cobranded_router  # noqa: E402
 app.include_router(patient_router)
 app.include_router(pgx_router)
 app.include_router(rare_router)
@@ -1910,6 +1911,7 @@ app.include_router(autocure_router)
 app.include_router(protein_atlas_router)
 app.include_router(indovar_router)
 app.include_router(autoimmune_risk_router)
+app.include_router(cobranded_router)
 
 
 # ---------------------------------------------------------------------------
