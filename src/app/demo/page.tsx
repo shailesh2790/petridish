@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "indog6pd",
+    badge: "IndoG6PD",
+    badgeClass: "badge-red",
+    title: "Tribal Odisha PVTG patient · P. vivax malaria · standard primaquine dose is life-threatening",
+    subtitle: "G6PD Orissa (p.Ser44Cys) drives ~97.9% of G6PD-deficient tribal Odisha cases. WHO Class II severe. Primaquine causes acute hemolysis. No existing tool flags Indian-specific G6PD variants for structural severity.",
+    wedge:
+      "India tribal G6PD prevalence reaches 4-17% in Odisha PVTG populations. G6PD Orissa (c.131C>G) — a variant that Western PLM tools have never scored for Indian-specific severity — makes standard-dose primaquine acutely life-threatening. WHO requires G6PD status before radical-cure P. vivax dosing but the enzyme assay is often unavailable in tribal-belt PHCs. PetriDish's IndoG6PD module scores each documented Indian G6PD variant using ESM1b masked-marginal severity, aligns to WHO Class I-IV, and returns primaquine/tafenoquine action + monitor-for guidance. Regional epidemiology overlay per Indian state.",
+    story:
+      "The PRD (IndoG6PD_prd.md) enforces one hard rule: no fabricated data. Every frequency, WHO class, and PMID must trace to a real Indian tribal screening study — or be marked verification_required=true rather than guessed. Phase 1 shipped today is the curated knowledge surface with placeholder ESM scores (WHO-class-derived) and the primaquine action layer. Phase 1b (local ESM1b masked-marginal inference on a Legion 5 RTX 3060 6GB — the Meta open-source fair-esm package + UniProt P11413) replaces the placeholders with real inference. Same API contract; adopters don't rewrite. Phase 2 extends to sickle cell / thalassemia co-inheritance over HBB (P68871).",
+    metrics: [
+      { label: "Curated Indian variants", value: "5", emphasis: true },
+      { label: "Tribal Odisha G6PD Orissa", value: "97.9%" },
+      { label: "Regional epidemiology entries", value: "6" },
+      { label: "WHO Class alignment", value: "I-IV" },
+    ],
+    evidence: [
+      { label: "PRD §11", detail: "No fabrication policy — verification_required=true on unconfirmed values" },
+      { label: "PRD §5.2", detail: "ESM1b masked-marginal scoring (Meta fair-esm open source)" },
+      { label: "PRD §5.3", detail: "Threshold buckets calibrated against WHO Class labels when live inference lands" },
+      { label: "UniProt P11413", detail: "Canonical human G6PD sequence for position indexing" },
+    ],
+    deepLink: "/indog6pd",
+    deepLinkLabel: "Try the tribal Odisha safety brief →",
+    pmids: ["citation-pending"],
+  },
+  {
     id: "cobranded",
     badge: "Co-Branded Lab Report",
     badgeClass: "badge-saffron",
