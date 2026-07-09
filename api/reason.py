@@ -1903,6 +1903,7 @@ from api.indovar import router as indovar_router  # noqa: E402
 from api.autoimmune_risk import router as autoimmune_risk_router  # noqa: E402
 from api.cobranded import router as cobranded_router  # noqa: E402
 from api.indog6pd import router as indog6pd_router  # noqa: E402
+from api.report_reader import router as report_reader_router  # noqa: E402
 app.include_router(patient_router)
 app.include_router(pgx_router)
 app.include_router(rare_router)
@@ -1914,6 +1915,7 @@ app.include_router(indovar_router)
 app.include_router(autoimmune_risk_router)
 app.include_router(cobranded_router)
 app.include_router(indog6pd_router)
+app.include_router(report_reader_router)
 
 
 # ---------------------------------------------------------------------------

@@ -41,6 +41,8 @@ const MODULES: ModuleEntry[] = [
     sub: "THE GTM sales artifact. POST a diplotype → receive a 6-section lab-branded PDF (header · result · India calibration · dosing · rationale · caveats). Free 90-day trial offer with walk-away clause." },
   { href: "/indog6pd",       label: "IndoG6PD", india: true, hot: true, group: "Flagship India modules",
     sub: "Protein-Language-Model risk scoring for Indian G6PD variants. G6PD Orissa (97.9% tribal Odisha) + primaquine/tafenoquine safety layer. Phase 1 curated; Phase 1b live ESM1b inference plugs into same contract." },
+  { href: "/report-reader",  label: "Genomic Report Reader", india: true, hot: true, group: "Flagship India modules",
+    sub: "Upload VCF · 23andMe raw · CSV → per-gene PGx safety findings + consolidated PDF. 12 gene families indexed (CYP2C19, NUDT15, TPMT, G6PD, CYP2D6, CYP2C9, VKORC1, HLA-B*57:01, DPYD, SLCO1B1, MTHFR, ABCB1). The 'upload a file' workflow doctors expect." },
 
   // Onco / repurpose
   { href: "/oncorepurpose",  label: "OncoRepurpose",   hot: true, group: "Onco / repurpose",

@@ -39,9 +39,9 @@ export default function IndoPGxPage() {
                 ⭐ Try the co-branded lab report demo →
               </button>
             </Link>
-            <Link href="/pgx" style={{ textDecoration: "none" }}>
+            <Link href="/report-reader" style={{ textDecoration: "none" }}>
               <button className="btn-ghost" style={{ padding: "12px 22px", fontSize: 15 }}>
-                Quick dosing check
+                📁 Upload a VCF / 23andMe file
               </button>
             </Link>
             <Link href="/pgx-api" style={{ textDecoration: "none" }}>

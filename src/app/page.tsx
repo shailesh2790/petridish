@@ -1,299 +1,284 @@
 import Link from "next/link";
 import MoleculeBackground from "@/components/MoleculeBackground";
 
-const STATS = [
-  { value: "4.4M+",  label: "Biomedical relationships", sub: "PrimeKG + IMPPAT + IndiGen + CTRI" },
-  { value: "100",    label: "Ayurvedic compounds curated", sub: "Full IMPPAT 17,967 via ACTREC in progress · see /methods" },
-  { value: "180",    label: "Indian clinical trials",     sub: "ClinicalTrials.gov, CTRI" },
-  { value: "1.4B",   label: "People. One platform.",      sub: "India-first by design" },
+// Homepage rewrite per petridishnextversion.pdf review + petridishgtm.md §7:
+// - 5-second answer to "What do you do?"
+// - "Operating system" framing (hospital software → our API → warning)
+// - IndoPGx / co-branded lab report as primary CTA
+// - 11 modules demoted to "proof the engine generalizes" section, not the pitch
+
+const OPERATING_SYSTEM_FLOW = [
+  { n: "01", title: "Hospital",           desc: "Prescription software / EHR / lab panel report",     color: "#8B5CF6" },
+  { n: "02", title: "Your API",           desc: "POST /pgx/check · sub-200ms · audit-logged",         color: "#FF6B35" },
+  { n: "03", title: "India-calibrated",   desc: "IndiGen frequencies · CPIC · Indian cohort PMIDs",   color: "#00BFA5" },
+  { n: "04", title: "Warning delivered",  desc: "'Patient carries CYP2C19*2 — avoid clopidogrel'",    color: "#F43F5E" },
 ];
 
-const MODULES = [
-  {
-    tag: "Module A", tagColor: "#3B82F6",
-    icon: "💊",
-    title: "Drug Repurposing Scanner",
-    desc: "Find FDA-approved drugs with mechanistic connections to any disease — through protein targets, shared pathways, and Indian genetic context. Multi-hop paths, not guesses.",
-    href: "/repurpose",
-    examples: ["MDR-Tuberculosis", "Diabetic TB", "Kala-azar", "Dengue"],
-    gradient: "from-blue-500/10 to-transparent",
-  },
-  {
-    tag: "Module B", tagColor: "#F59E0B",
-    icon: "🌿",
-    title: "Ayurvedic Validation Engine",
-    desc: "Generate computational mechanism certificates for IMPPAT phytochemicals. Protein binding → pathway → disease evidence for CDSCO and EU regulatory submissions.",
-    href: "/validate",
-    examples: ["Curcumin", "Quercetin", "Berberine", "Withaferin A"],
-    gradient: "from-amber-500/10 to-transparent",
-  },
-  {
-    tag: "Module C", tagColor: "#8B5CF6",
-    icon: "🧬",
-    title: "Indian Pharmacogenomics",
-    desc: "CYP2C19*2 is 23% in South Asia vs 15% globally. Standard guidelines are wrong for 300M Indians. Explore how Indian-enriched variants change drug dosing and selection.",
-    href: "/pharmacogenomics",
-    examples: ["CYP2C19", "G6PD", "TPMT", "CYP2D6"],
-    gradient: "from-purple-500/10 to-transparent",
-  },
-  {
-    tag: "Vision", tagColor: "#06B6D4",
-    icon: "🔬",
-    title: "PetriDish Vision",
-    desc: "Upload a retinal fundus, blood smear, or biopsy. AI extracts biomarkers, maps them to the knowledge graph, and returns treatment paths with active Indian trial data.",
-    href: "/vision",
-    examples: ["Diabetic Retinopathy", "P. falciparum", "HER2+ Cancer", "TB AFB"],
-    gradient: "from-cyan-500/10 to-transparent",
-    hot: true,
-  },
+const WEDGE_STATS = [
+  { value: "23%",  label: "CYP2C19 loss-of-function in South Asians", sub: "vs 15% globally · clopidogrel non-response" },
+  { value: "18%",  label: "NUDT15 c.415C>T carriers in Indians",       sub: "vs 10% globally · thiopurine myelosuppression" },
+  { value: "97.9%", label: "of tribal Odisha G6PD-deficient carry Orissa variant", sub: "primaquine acute hemolysis" },
+  { value: "32%",  label: "of Indian variants absent from gnomAD",     sub: "structural VUS gap in every Indian NGS panel" },
 ];
 
-const FLOW_STEPS = [
-  { n: "01", title: "Ask or Upload",    desc: "Natural language question or biomedical image",  color: "#10B981" },
-  { n: "02", title: "LLM generates",    desc: "Llama 3.3 70B writes precise Neo4j Cypher",      color: "#3B82F6" },
-  { n: "03", title: "Graph traverses",  desc: "4.3M edges traced — drugs, genes, pathways",     color: "#8B5CF6" },
-  { n: "04", title: "India overlay",    desc: "Variant frequencies, Ayurvedic compounds, trials", color: "#F59E0B" },
-  { n: "05", title: "Report generated", desc: "Evidence-graded answer + PDF export",             color: "#06B6D4" },
+const PROOF_MODULES = [
+  { icon: "🧬", title: "IndoPGx",             href: "/indopgx",         desc: "Sub-200ms drug-safety dosing API. 61 CPIC-graded variants." },
+  { icon: "📄", title: "Co-Branded Report",   href: "/cobranded",       desc: "Diagnostic-lab PDF with your logo. 6 sections. 187 ms." },
+  { icon: "🧪", title: "IndoVar",             href: "/indovar",         desc: "VUS reclassification for Indian polymorphisms via ACMG BS1." },
+  { icon: "🩺", title: "Autoimmune Risk",     href: "/autoimmune-risk", desc: "Rheumatology decision support. Compress the 4-year delay." },
+  { icon: "🦠", title: "Trigger Map",         href: "/trigger-map",     desc: "Post-infection molecular mimicry. Dengue → RA candidates." },
+  { icon: "💊", title: "IndoG6PD",            href: "/indog6pd",        desc: "PLM-scored G6PD variants. Tribal Odisha primaquine safety." },
+  { icon: "⚠️", title: "TB Differential",     href: "/tb-differential", desc: "Refuses autoimmune score until TB is excluded." },
+  { icon: "🧠", title: "AutoCure",            href: "/autocure",        desc: "Pathway rationale. Flags Ashwagandha-in-SLE before prescription." },
+  { icon: "🌿", title: "AyurBridge",          href: "/ayurbridge",      desc: "Phytochemical safety brief. CDSCO / AYUSH-ready." },
+  { icon: "🎯", title: "EpiOnco",             href: "/epionco",         desc: "Tumour Ability Score with India epigenetic delta." },
+  { icon: "🧬", title: "Protein Atlas",       href: "/protein-atlas",   desc: "5-layer protein-recognition stack for autoimmunity." },
 ];
 
 export default function HomePage() {
   return (
     <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
 
-      {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <section style={{ position: "relative", overflow: "hidden", paddingTop: 80, paddingBottom: 96 }}>
-        <MoleculeBackground opacity={0.6} />
+      {/* ── HERO · The 5-second test ────────────────────────────────────── */}
+      <section style={{ position: "relative", overflow: "hidden", paddingTop: 80, paddingBottom: 80 }}>
+        <MoleculeBackground opacity={0.5} />
 
         <div style={{
           position: "absolute", inset: 0,
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16,185,129,0.06) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,53,0.08) 0%, transparent 70%)",
           pointerEvents: "none",
         }} />
 
-        <div style={{ position: "relative", maxWidth: 900, margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
+        <div style={{ position: "relative", maxWidth: 960, margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
 
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "6px 14px", marginBottom: 32 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "6px 14px", marginBottom: 28 }}>
             <span className="live-dot" />
-            <span style={{ fontSize: 12, fontWeight: 600, color: "var(--green)", letterSpacing: "0.06em" }}>LIVE BETA · GROQ + NEO4J</span>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "var(--saffron)", letterSpacing: "0.06em" }}>
+              INDIA&apos;S PHARMACOGENOMIC OPERATING SYSTEM · LIVE BETA
+            </span>
           </div>
 
-          <h1 style={{ fontSize: "clamp(36px, 6vw, 68px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.03em", marginBottom: 20, color: "var(--text-1)" }}>
-            From cell to cure.<br />
-            <span className="gradient-text">Calibrated for India.</span>
+          <h1 style={{
+            fontSize: "clamp(36px, 5.5vw, 62px)",
+            fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.03em",
+            marginBottom: 22, color: "var(--text-1)",
+          }}>
+            The first AI that understands{" "}
+            <span className="gradient-text-india">Indian genetics</span>{" "}
+            before prescribing drugs.
           </h1>
 
-          <p style={{ fontSize: "clamp(15px, 2vw, 18px)", color: "var(--text-2)", maxWidth: 620, margin: "0 auto 36px", lineHeight: 1.65 }}>
-            The biomedical intelligence platform that connects{" "}
-            <strong style={{ color: "var(--text-1)" }}>4.3M relationships</strong>, looks at a cell image,
-            reasons over Indian genetics, and tells you what it means for an Indian patient —
-            including what to do about it.
+          <p style={{ fontSize: "clamp(15px, 2vw, 18px)", color: "var(--text-2)", maxWidth: 700, margin: "0 auto 12px", lineHeight: 1.65 }}>
+            Western drug-dosing guidelines are built from Western genomes. Indian patients get mis-dosed.
+            Every day. Systematically.
+          </p>
+          <p style={{ fontSize: "clamp(15px, 2vw, 18px)", color: "var(--text-1)", maxWidth: 700, margin: "0 auto 36px", lineHeight: 1.65, fontWeight: 600 }}>
+            PetriDish calibrates drug safety using Indian population genetics. Sub-200ms API. Audit-logged.
+            Grounded — the model cannot name an entity outside the graph result rows.{" "}
+            <span style={{ color: "var(--saffron)" }}>No hallucinations, ever.</span>
           </p>
 
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/query" className="btn-primary" style={{ padding: "12px 28px", fontSize: 14, borderRadius: 10, textDecoration: "none", display: "inline-block" }}>
-              Open Query Interface →
-            </Link>
-            <Link href="/vision" style={{
-              padding: "12px 28px", fontSize: 14, fontWeight: 600, borderRadius: 10, textDecoration: "none",
-              background: "var(--cyan-dim)", border: "1px solid rgba(6,182,212,0.3)", color: "var(--cyan)", display: "inline-block",
-              transition: "all 0.2s",
+            <Link href="/cobranded" style={{
+              padding: "14px 32px", fontSize: 15, fontWeight: 700, textDecoration: "none",
+              background: "var(--saffron)", color: "#FFFFFF", borderRadius: 10,
+              display: "inline-flex", alignItems: "center", gap: 8,
+              boxShadow: "0 6px 20px rgba(255,107,53,0.35)",
             }}>
-              🔬 Try Vision Module
+              ⭐ Try the co-branded lab report demo →
+            </Link>
+            <Link href="/demo" style={{
+              padding: "14px 32px", fontSize: 15, fontWeight: 600, textDecoration: "none",
+              background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-1)",
+              borderRadius: 10, display: "inline-block",
+            }}>
+              5-min walkthrough
             </Link>
           </div>
 
-          <p style={{ marginTop: 24, fontSize: 12, color: "var(--text-3)" }}>
-            Powered by Llama 3.3 70B · Neo4j · PrimeKG · IMPPAT · IndiGen · ClinicalTrials.gov
+          <p style={{ marginTop: 22, fontSize: 12, color: "var(--text-3)" }}>
+            No login · No NDA · CPIC-graded · IndiGen-frequency-weighted · Powered by Llama 3.3 70B + Neo4j (4.4M edges)
           </p>
         </div>
       </section>
 
-      {/* ── Stats strip ───────────────────────────────────────────────── */}
+      {/* ── The wedge — 4 concrete stats before/after ──────────────────── */}
       <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--surface)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
-          {STATS.map((s, i) => (
+          {WEDGE_STATS.map((s, i) => (
             <div key={s.label} style={{
-              padding: "28px 24px", textAlign: "center",
+              padding: "32px 20px", textAlign: "center",
               borderRight: i < 3 ? "1px solid var(--border)" : "none",
             }}>
-              <div className="gradient-text" style={{ fontSize: 32, fontWeight: 900, letterSpacing: "-0.02em", marginBottom: 4 }}>
+              <div style={{
+                fontSize: 34, fontWeight: 900, letterSpacing: "-0.02em", marginBottom: 6,
+                color: "var(--saffron)",
+              }}>
                 {s.value}
               </div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)", marginBottom: 3 }}>{s.label}</div>
-              <div style={{ fontSize: 11, color: "var(--text-3)" }}>{s.sub}</div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-1)", marginBottom: 4, lineHeight: 1.4 }}>{s.label}</div>
+              <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.4 }}>{s.sub}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── The Gap ───────────────────────────────────────────────────── */}
+      {/* ── The Operating System framing ────────────────────────────────── */}
       <section style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px" }}>
-        <p className="section-label" style={{ textAlign: "center", marginBottom: 16 }}>The problem nobody has solved</p>
-        <h2 style={{ fontSize: "clamp(22px, 3.5vw, 36px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 40, letterSpacing: "-0.02em" }}>
-          Global biomedical AI is built on Western genetics.<br />
-          <span style={{ color: "var(--green)" }}>India has different genetics. Different diseases. Different medicines.</span>
+        <p className="section-label" style={{ textAlign: "center", marginBottom: 14 }}>The operating system</p>
+        <h2 style={{ fontSize: "clamp(22px, 3.5vw, 36px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 12, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
+          Hospital prescription software calls our API.<br />
+          <span className="gradient-text-india">The warning appears before the prescription is written.</span>
         </h2>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
-          {[
-            {
-              icon: "🧬", color: "#8B5CF6",
-              title: "Population genetics gap",
-              body: "CYP2C19*2 loss-of-function affects 23% of South Asians vs 15% globally. Standard clopidogrel dosing is wrong for 300M Indians. No global KG knows this.",
-            },
-            {
-              icon: "🌿", color: "#F59E0B",
-              title: "Traditional medicine gap",
-              body: "17,967 Ayurvedic phytochemicals catalogued in IMPPAT 2.0. Zero mechanistic evidence in any global knowledge graph. CDSCO requires computational validation — no tool provides it. We have curated 100 high-export compounds; full ingestion via ACTREC academic agreement in progress.",
-            },
-            {
-              icon: "🔬", color: "#06B6D4",
-              title: "Image analysis gap",
-              body: "India has 3,000 pathologists for 1.4B people. Retinal fundus cameras are everywhere. No tool connects the image to Indian genetic context and treatment pathways.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="card" style={{ padding: 24, background: "var(--surface)" }}>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>{item.icon}</div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: item.color, marginBottom: 8 }}>{item.title}</div>
-              <p style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.65 }}>{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Modules ───────────────────────────────────────────────────── */}
-      <section style={{ borderTop: "1px solid var(--border)", background: "var(--surface)" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px" }}>
-          <p className="section-label" style={{ textAlign: "center", marginBottom: 16 }}>Platform modules</p>
-          <h2 style={{ fontSize: "clamp(20px, 3vw, 32px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 48, letterSpacing: "-0.02em" }}>
-            Four specialised engines. One platform.
-          </h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
-            {MODULES.map((m) => (
-              <div key={m.tag} className="card-glow" style={{ padding: 28, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 16 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span style={{ fontSize: 24 }}>{m.icon}</span>
-                    <div>
-                      <div className="badge" style={{ color: m.tagColor, background: `${m.tagColor}18`, borderColor: `${m.tagColor}40` }}>
-                        {m.tag}
-                        {m.hot && <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--cyan)", display: "inline-block", animation: "pulse-glow 1.5s infinite" }} />}
-                      </div>
-                    </div>
-                  </div>
-                  <Link href={m.href} style={{ fontSize: 12, color: m.tagColor, textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>
-                    Open →
-                  </Link>
-                </div>
-                <h3 style={{ fontSize: 17, fontWeight: 700, color: "var(--text-1)", marginBottom: 10, letterSpacing: "-0.01em" }}>{m.title}</h3>
-                <p style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.65, marginBottom: 16 }}>{m.desc}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {m.examples.map((ex) => (
-                    <span key={ex} style={{ fontSize: 11, padding: "3px 8px", background: "var(--surface-3)", border: "1px solid var(--border)", borderRadius: 5, color: "var(--text-3)" }}>
-                      {ex}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How it works ─────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px" }}>
-        <p className="section-label" style={{ textAlign: "center", marginBottom: 16 }}>Under the hood</p>
-        <h2 style={{ fontSize: "clamp(20px, 3vw, 32px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 56, letterSpacing: "-0.02em" }}>
-          Image or text in. Evidence-graded intelligence out.
-        </h2>
+        <p style={{ textAlign: "center", color: "var(--text-2)", fontSize: 14.5, maxWidth: 720, margin: "0 auto 48px", lineHeight: 1.65 }}>
+          Not a chatbot. Not a research platform. An audit-logged safety layer that embeds into
+          existing hospital and diagnostic-lab workflows. The moat is the integration, not the model.
+        </p>
 
         <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: 0 }}>
-          <div style={{ position: "absolute", top: 20, left: "calc(10% + 20px)", right: "calc(10% + 20px)", height: 1, background: "linear-gradient(90deg, var(--green), var(--cyan))", opacity: 0.3, zIndex: 0 }} />
+          <div style={{ position: "absolute", top: 20, left: "calc(12% + 20px)", right: "calc(12% + 20px)", height: 1, background: "linear-gradient(90deg, #8B5CF6, #FF6B35, #00BFA5, #F43F5E)", opacity: 0.35, zIndex: 0 }} />
 
-          {FLOW_STEPS.map((step) => (
+          {OPERATING_SYSTEM_FLOW.map((step) => (
             <div key={step.n} style={{ flex: 1, textAlign: "center", position: "relative", zIndex: 1, padding: "0 8px" }}>
               <div style={{
                 width: 40, height: 40, borderRadius: "50%",
                 background: `${step.color}18`,
-                border: `1px solid ${step.color}50`,
+                border: `1.5px solid ${step.color}55`,
                 display: "flex", alignItems: "center", justifyContent: "center",
                 margin: "0 auto 12px",
               }}>
                 <span style={{ fontSize: 12, fontWeight: 800, color: step.color }}>{step.n}</span>
               </div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", marginBottom: 6 }}>{step.title}</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-1)", marginBottom: 6 }}>{step.title}</div>
               <div style={{ fontSize: 11.5, color: "var(--text-3)", lineHeight: 1.5 }}>{step.desc}</div>
             </div>
           ))}
         </div>
+
+        {/* The API call artifact */}
+        <div style={{ marginTop: 48, maxWidth: 780, margin: "48px auto 0" }}>
+          <div className="card" style={{ padding: 20, background: "var(--surface-2)", borderColor: "var(--saffron)" }}>
+            <div style={{ fontFamily: "monospace", fontSize: 12, color: "var(--text-2)", marginBottom: 10 }}>
+              <span style={{ color: "var(--green)", fontWeight: 700 }}>POST</span>{" "}
+              <span style={{ color: "var(--text-1)" }}>/pgx/check</span>{" "}
+              <span style={{ color: "var(--text-3)" }}>· CYP2C19 *2/*2 · clopidogrel</span>{" "}
+              <span style={{ color: "var(--teal)", fontWeight: 700, marginLeft: 8 }}>187 ms</span>
+            </div>
+            <div style={{
+              padding: "8px 12px", background: "rgba(244,63,94,0.10)",
+              borderLeft: "3px solid var(--red)", borderRadius: 6,
+              fontSize: 13.5, color: "var(--text-1)", marginBottom: 8, fontWeight: 600,
+            }}>
+              ⚠ Patient carries CYP2C19*2 (23% India · CPIC 1A). Avoid clopidogrel — recommend prasugrel or ticagrelor.
+            </div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <span style={{ padding: "3px 8px", background: "var(--teal-dim)", color: "var(--teal)", borderRadius: 4, fontSize: 11, fontWeight: 600 }}>CPIC Level 1A</span>
+              <span style={{ padding: "3px 8px", background: "var(--saffron-dim)", color: "var(--saffron)", borderRadius: 4, fontSize: 11, fontWeight: 600 }}>IndiGen · 23% India</span>
+              <span style={{ padding: "3px 8px", background: "var(--green-dim)", color: "var(--green)", borderRadius: 4, fontSize: 11, fontWeight: 600 }}>Logged · audit-trail-2026-07-08-A3F1</span>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* ── Vision callout ────────────────────────────────────────────── */}
-      <section style={{ borderTop: "1px solid var(--border)", background: "linear-gradient(135deg, rgba(6,182,212,0.04) 0%, var(--surface) 100%)" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto", padding: "64px 24px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}>
-          <div>
-            <div className="badge badge-cyan" style={{ marginBottom: 16 }}>
-              <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--cyan)", display: "inline-block", animation: "pulse-glow 1.5s infinite" }} />
-              NEW · PetriDish Vision
-            </div>
-            <h2 style={{ fontSize: 26, fontWeight: 800, color: "var(--text-1)", marginBottom: 14, lineHeight: 1.2, letterSpacing: "-0.02em" }}>
-              Upload an image.<br />Get a treatment plan.
-            </h2>
-            <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, marginBottom: 24 }}>
-              Retinal fundus → DR grade + VEGF pathway drugs + CYP2C19 warning.
-              Blood smear → P. falciparum vs vivax + G6PD alert + artemisinin protocol.
-              Biopsy → HER2 status + active Indian trials. All in under 60 seconds.
-            </p>
-            <Link href="/vision" style={{
-              display: "inline-block", padding: "11px 22px", fontSize: 13, fontWeight: 700,
-              background: "var(--cyan)", color: "#030B14", borderRadius: 10, textDecoration: "none",
-              transition: "all 0.2s",
+      {/* ── The 90-day trial offer ──────────────────────────────────────── */}
+      <section style={{ borderTop: "1px solid var(--border)", background: "var(--surface)" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "72px 24px", textAlign: "center" }}>
+          <p className="section-label" style={{ marginBottom: 14, color: "var(--saffron)" }}>Free 90-day trial for diagnostic labs</p>
+          <h2 style={{ fontSize: "clamp(20px, 3vw, 32px)", fontWeight: 800, color: "var(--text-1)", marginBottom: 14, letterSpacing: "-0.02em", lineHeight: 1.25 }}>
+            Your lab&apos;s logo. India-calibrated dosing report.<br />
+            <span style={{ color: "var(--saffron)" }}>Walk-away clause. No DCGI/CDSCO gating.</span>
+          </h2>
+          <p style={{ fontSize: 14, color: "var(--text-2)", maxWidth: 700, margin: "0 auto 30px", lineHeight: 1.65 }}>
+            Diagnostic labs already run PGx panels but ship bare star-allele reports. A cardiologist can&apos;t act on
+            &ldquo;CYP2C19 *2/*2&rdquo; at 2 AM. The co-branded IndoPGx report adds the clinician-ready last mile —
+            in 187 ms, with your logo on the PDF.
+          </p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link href="/cobranded" style={{
+              padding: "12px 26px", fontSize: 14, fontWeight: 700, textDecoration: "none",
+              background: "var(--saffron)", color: "#FFFFFF", borderRadius: 10, display: "inline-block",
             }}>
-              Try Vision Module →
+              Try the demo (no login) →
+            </Link>
+            <Link href="/pilot" style={{
+              padding: "12px 26px", fontSize: 14, fontWeight: 600, textDecoration: "none",
+              background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-1)",
+              borderRadius: 10, display: "inline-block",
+            }}>
+              Start a lab pilot
             </Link>
           </div>
-          <div style={{ position: "relative" }}>
-            <div style={{ background: "var(--surface-2)", border: "1px solid rgba(6,182,212,0.3)", borderRadius: 16, padding: 20, position: "relative", overflow: "hidden" }}>
-              <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg, var(--cyan), transparent)" }} />
-              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--cyan)", letterSpacing: "0.08em", marginBottom: 12 }}>VISION ANALYSIS — RETINAL FUNDUS</div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 14 }}>
-                {[
-                  { label: "DR Grade", value: "3 — Severe NPDR", color: "#F59E0B" },
-                  { label: "Macular Oedema", value: "Present (centre)", color: "#F43F5E" },
-                  { label: "VEGF Signal", value: "Upregulated", color: "#10B981" },
-                  { label: "Confidence", value: "94%", color: "#10B981" },
-                ].map((item) => (
-                  <div key={item.label} style={{ background: "var(--surface-3)", borderRadius: 8, padding: "8px 10px" }}>
-                    <div style={{ fontSize: 10, color: "var(--text-3)", marginBottom: 3 }}>{item.label}</div>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: item.color }}>{item.value}</div>
-                  </div>
-                ))}
+        </div>
+      </section>
+
+      {/* ── Proof the engine generalizes — 11 modules ──────────────────── */}
+      <section style={{ maxWidth: 1180, margin: "0 auto", padding: "80px 24px" }}>
+        <p className="section-label" style={{ textAlign: "center", marginBottom: 14 }}>Proof the engine generalizes</p>
+        <h2 style={{ fontSize: "clamp(22px, 3.5vw, 36px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 12, letterSpacing: "-0.02em" }}>
+          One engine. <span className="gradient-text-india">11 India-first modules.</span>
+        </h2>
+        <p style={{ textAlign: "center", color: "var(--text-2)", fontSize: 14, maxWidth: 720, margin: "0 auto 40px", lineHeight: 1.65 }}>
+          IndoPGx is the commercial spearhead — the rest demonstrate platform leverage. Same Neo4j graph, same
+          grounding contract, same hardened envelope. Every module reachable from <Link href="/modules" style={{ color: "var(--saffron)", fontWeight: 700 }}>/modules</Link>.
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
+          {PROOF_MODULES.map((m) => (
+            <Link key={m.href} href={m.href} style={{ textDecoration: "none" }}>
+              <div className="card" style={{ padding: 16, height: "100%", cursor: "pointer" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                  <span style={{ fontSize: 18 }}>{m.icon}</span>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)" }}>{m.title}</div>
+                </div>
+                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.55 }}>{m.desc}</div>
               </div>
-              <div style={{ fontSize: 11, color: "var(--text-3)", padding: "8px 10px", background: "rgba(16,185,129,0.06)", borderRadius: 8, border: "1px solid rgba(16,185,129,0.15)" }}>
-                <span style={{ color: "var(--green)", fontWeight: 700 }}>→ Ranibizumab</span> (anti-VEGF, 1st line) · <span style={{ color: "#F59E0B" }}>⚠ rs699947 (31% India)</span>
-              </div>
-            </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Trust documentation — for procurement + investors ──────────── */}
+      <section style={{ borderTop: "1px solid var(--border)", background: "var(--surface)" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "64px 24px" }}>
+          <p className="section-label" style={{ textAlign: "center", marginBottom: 14, color: "var(--teal)" }}>Trust documentation</p>
+          <h2 style={{ fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 800, textAlign: "center", color: "var(--text-1)", marginBottom: 30, letterSpacing: "-0.02em" }}>
+            Disclosed before it&apos;s asked.
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+            {[
+              { href: "/methods",       title: "Methods",        desc: "Live data state · graph counts from /api/stats · gaps disclosed" },
+              { href: "/licensing",     title: "Licensing",      desc: "19+ dependencies · non-commercial firewalled · pending licenses named" },
+              { href: "/data-layer",    title: "Indian data",    desc: "IndiGen commercial licensing status transparent" },
+              { href: "/status",        title: "Status & SLA",   desc: "API version · uptime target · audit-log policy · grounding-contract enforcement" },
+              { href: "/api-reference", title: "API reference",  desc: "POST /pgx/check + batch_csv · curl + Python + JS · rate limits" },
+            ].map((t) => (
+              <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
+                <div className="card" style={{ padding: 14, height: "100%", cursor: "pointer" }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "var(--teal)", marginBottom: 4 }}>{t.title} →</div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-2)", lineHeight: 1.55 }}>{t.desc}</div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── Data sources ─────────────────────────────────────────────── */}
-      <section style={{ borderTop: "1px solid var(--border)", background: "var(--surface)" }}>
+      <section style={{ borderTop: "1px solid var(--border)", background: "var(--bg)" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto", padding: "56px 24px" }}>
           <p className="section-label" style={{ textAlign: "center", marginBottom: 24 }}>Built on open science</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {[
-              { name: "PrimeKG", sub: "Harvard MIMS", color: "var(--green)" },
-              { name: "IMPPAT 2.0", sub: "ACTREC Mumbai", color: "var(--amber)" },
-              { name: "IndiGen", sub: "CSIR-IGIB", color: "var(--purple)" },
-              { name: "GenomeIndia", sub: "DBT", color: "var(--purple)" },
-              { name: "DrugBank", sub: "Wishart Lab", color: "var(--blue)" },
-              { name: "UniProt", sub: "Swiss-Prot", color: "var(--blue)" },
-              { name: "Reactome", sub: "EMBL-EBI", color: "var(--cyan)" },
-              { name: "PharmGKB", sub: "Stanford", color: "var(--red)" },
-              { name: "ClinicalTrials.gov", sub: "NLM/NIH", color: "var(--amber)" },
-              { name: "CTRI India", sub: "ICMR", color: "var(--green)" },
+              { name: "IndiGen",           sub: "CSIR-IGIB",       color: "var(--saffron)" },
+              { name: "PharmGKB · CPIC",    sub: "Stanford / NIH",  color: "var(--red)" },
+              { name: "PrimeKG",           sub: "Harvard MIMS",    color: "var(--green)" },
+              { name: "IMPPAT 2.0",        sub: "IIT Madras",       color: "var(--amber)" },
+              { name: "gnomAD v4",         sub: "Broad Institute", color: "var(--blue)" },
+              { name: "ClinVar",           sub: "NCBI",            color: "var(--blue)" },
+              { name: "GenomeIndia",       sub: "DBT",             color: "var(--purple)" },
+              { name: "1000 Genomes SAS",  sub: "IGSR",            color: "var(--purple)" },
+              { name: "UniProt",           sub: "Swiss-Prot",      color: "var(--teal)" },
+              { name: "Reactome",          sub: "EMBL-EBI",        color: "var(--cyan)" },
             ].map((src) => (
               <div key={src.name} style={{
                 padding: "8px 14px", background: "var(--surface-2)",
@@ -308,28 +293,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────────── */}
-      <section style={{ position: "relative", overflow: "hidden", padding: "80px 24px", textAlign: "center", background: "var(--bg)" }}>
+      {/* ── Final CTA ─────────────────────────────────────────────────── */}
+      <section style={{ position: "relative", overflow: "hidden", padding: "80px 24px", textAlign: "center", background: "var(--bg)", borderTop: "1px solid var(--border)" }}>
         <MoleculeBackground opacity={0.35} />
-        <div style={{ position: "relative" }}>
-          <h2 style={{ fontSize: "clamp(22px, 4vw, 44px)", fontWeight: 900, color: "var(--text-1)", marginBottom: 14, letterSpacing: "-0.02em" }}>
-            The platform that does not exist yet.<br />
-            <span className="gradient-text">Until now.</span>
+        <div style={{ position: "relative", maxWidth: 780, margin: "0 auto" }}>
+          <h2 style={{ fontSize: "clamp(22px, 4vw, 40px)", fontWeight: 900, color: "var(--text-1)", marginBottom: 14, letterSpacing: "-0.02em", lineHeight: 1.15 }}>
+            Indian patients deserve software built with{" "}
+            <span className="gradient-text-india">Indian genetics.</span>
           </h2>
-          <p style={{ fontSize: 15, color: "var(--text-2)", maxWidth: 520, margin: "0 auto 32px" }}>
-            No login. No waitlist. Open during beta.
+          <p style={{ fontSize: 15, color: "var(--text-2)", marginBottom: 30, lineHeight: 1.65 }}>
+            Live beta. No login. No NDA. Start with the co-branded lab report demo, walk through the 5-minute
+            overview, or open a pilot conversation.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/query" className="btn-primary" style={{ padding: "13px 32px", fontSize: 15, textDecoration: "none", display: "inline-block" }}>
-              Start Querying →
-            </Link>
-            <Link href="/batch" style={{
-              padding: "13px 32px", fontSize: 15, fontWeight: 600, textDecoration: "none",
-              background: "var(--surface)", border: "1px solid var(--border)",
-              borderRadius: 10, color: "var(--text-2)", display: "inline-block",
-              transition: "all 0.2s",
+            <Link href="/cobranded" style={{
+              padding: "14px 32px", fontSize: 15, fontWeight: 700, textDecoration: "none",
+              background: "var(--saffron)", color: "#FFFFFF", borderRadius: 10, display: "inline-block",
+              boxShadow: "0 6px 20px rgba(255,107,53,0.35)",
             }}>
-              Batch Analysis (20 compounds)
+              Try the demo →
+            </Link>
+            <Link href="/pilot" style={{
+              padding: "14px 32px", fontSize: 15, fontWeight: 600, textDecoration: "none",
+              background: "var(--surface)", border: "1px solid var(--border)",
+              borderRadius: 10, color: "var(--text-1)", display: "inline-block",
+            }}>
+              Start a pilot
+            </Link>
+            <Link href="/for-labs" style={{
+              padding: "14px 32px", fontSize: 15, fontWeight: 600, textDecoration: "none",
+              background: "var(--surface)", border: "1px solid var(--border)",
+              borderRadius: 10, color: "var(--text-1)", display: "inline-block",
+            }}>
+              Collaborate
             </Link>
           </div>
         </div>

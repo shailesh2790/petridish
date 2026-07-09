@@ -24,6 +24,32 @@ interface Showcase {
 
 const SHOWCASES: Showcase[] = [
   {
+    id: "report-reader",
+    badge: "Genomic Report Reader",
+    badgeClass: "badge-saffron",
+    title: "Cardiologist drops a VCF from the hospital's NGS pipeline. Gets a consolidated PGx safety report in <60 seconds.",
+    subtitle: "The 'upload a file' workflow doctors expect. VCF · 23andMe · CSV. 12 gene families indexed. Per-gene severity + safer alternatives + audit-logged PDF.",
+    wedge:
+      "Every existing PetriDish endpoint takes structured JSON inputs (diplotype, HLA allele, rsID list). Doctors don't think in JSON — they think in files. Drop a VCF from Illumina, an Ion Torrent report, or a raw 23andMe export. The Genomic Report Reader auto-detects format, extracts the variants, cross-references against 61 curated CPIC-graded PGx rules, and returns per-gene safety findings sorted by severity. Reused the entire IndoPGx safety engine as the interpretation layer — this module is purely ingestion + normalization.",
+    story:
+      "Reviewer feedback from the June 2026 assessment flagged this exact gap: 'the killer workflow is upload a genomic report → clinician-ready drug safety report in under 60 seconds.' Now shipped. Supports VCF (GT field extraction from sample column), 23andMe (rsid/chr/pos/genotype 4-column format with per-variant ref/alt inference for 15 known PGx rsIDs), and CSV/TSV (rsID required, genotype or carrier_state optional). Actionable findings only — homozygous-reference variants filtered out. 25 MB size cap; larger cohort uploads via /pilot.",
+    metrics: [
+      { label: "Supported formats", value: "3", emphasis: true },
+      { label: "Actionable PGx variants", value: "61" },
+      { label: "Gene families indexed", value: "12" },
+      { label: "Target latency", value: "<60s" },
+    ],
+    evidence: [
+      { label: "petridishnextversion.pdf", detail: "External reviewer's Feature #2: upload 23andMe/GenomeIndia/VCF → explain variants" },
+      { label: "PGX_RULES", detail: "61 CPIC-graded variants with India frequencies from patient.py" },
+      { label: "VCF spec 4.2", detail: "GT field extraction from FORMAT/sample column" },
+      { label: "23andMe raw", detail: "Standard 4-column tab-separated export format" },
+    ],
+    deepLink: "/report-reader",
+    deepLinkLabel: "Upload a genomic report →",
+    pmids: ["reviewer-2026-06"],
+  },
+  {
     id: "indog6pd",
     badge: "IndoG6PD",
     badgeClass: "badge-red",
