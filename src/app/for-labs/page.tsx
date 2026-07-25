@@ -301,6 +301,11 @@ export default function ForLabsPage() {
                 Take the 5-min walkthrough
               </button>
             </Link>
+            <Link href="/orchestrator" style={{ textDecoration: "none" }}>
+              <button className="btn-ghost" style={{ padding: "10px 18px", fontSize: 14 }}>
+                See the orchestration layer live →
+              </button>
+            </Link>
           </div>
         </div>
 

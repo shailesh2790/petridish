@@ -1904,6 +1904,15 @@ from api.autoimmune_risk import router as autoimmune_risk_router  # noqa: E402
 from api.cobranded import router as cobranded_router  # noqa: E402
 from api.indog6pd import router as indog6pd_router  # noqa: E402
 from api.report_reader import router as report_reader_router  # noqa: E402
+from api.orchestrator import router as orchestrator_router  # noqa: E402
+from api.cardiorisk import router as cardiorisk_router  # noqa: E402
+from api.discovery import router as discovery_router  # noqa: E402
+from api.structural import router as structural_router  # noqa: E402
+from api.trust_audit import router as trust_audit_router  # noqa: E402
+from api.case_study import router as case_study_router  # noqa: E402
+from api.indoautoimmune_v2 import router as indoautoimmune_v2_router  # noqa: E402
+from api.indovar_classifier import router as indovar_classifier_router  # noqa: E402
+from api.gen_hit_design import router as gen_hit_design_router  # noqa: E402
 app.include_router(patient_router)
 app.include_router(pgx_router)
 app.include_router(rare_router)
@@ -1916,6 +1925,15 @@ app.include_router(autoimmune_risk_router)
 app.include_router(cobranded_router)
 app.include_router(indog6pd_router)
 app.include_router(report_reader_router)
+app.include_router(orchestrator_router)
+app.include_router(cardiorisk_router)
+app.include_router(discovery_router)
+app.include_router(structural_router)
+app.include_router(trust_audit_router)
+app.include_router(case_study_router)
+app.include_router(indoautoimmune_v2_router)
+app.include_router(indovar_classifier_router)
+app.include_router(gen_hit_design_router)
 
 
 # ---------------------------------------------------------------------------

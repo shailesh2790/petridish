@@ -1,114 +1,115 @@
-# Contributing to BioReason
+# Contributing to PetriDish
 
-First — thank you. BioReason is built to help 1.4 billion people get better biomedical care, and every contribution moves that forward.
+Thanks for looking. Every contribution — from a one-line SMILES fix to a new module — moves this forward.
 
-## Quick links
+## Before you code
 
-- 🐛 [Report a bug](https://github.com/shailesh2790/bioreason-india/issues/new?labels=bug)
-- 💡 [Suggest a feature](https://github.com/shailesh2790/bioreason-india/issues/new?labels=enhancement)
-- 💬 [Start a discussion](https://github.com/shailesh2790/bioreason-india/discussions)
-- 📖 [Read the docs](README.md)
+1. Skim [ARCHITECTURE.md](ARCHITECTURE.md). The 5-layer stack + module pattern is the whole spec.
+2. Read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Contributor Covenant standard.
+3. Open a GitHub Issue before starting anything larger than a proxy tweak. Saves rework.
 
-## Ways to contribute
+## Good first contributions
 
-### Code
+- Add a curated Indian variant to `api/patient.py::PGX_RULES` (needs citation + `verification_required=true` if the value isn't pinned to a specific PMID)
+- Fix or expand `api/real_chemistry.py::APPROVED_AUTOIMMUNE_DRUG_SMILES` (needs a PubChem-canonical SMILES + published drug name)
+- Add a Next.js proxy route (`src/app/api/<module>/<endpoint>/route.ts`) for any FastAPI endpoint that doesn't have one yet
+- Improve a page's UI/UX using shared primitives from `src/components/ui.tsx` — avoid inventing new card/chip/stat styles per page
+- Add a citation to a module's `/citations` endpoint (grant-application benefit)
+- Extend the trace-audit `human_readable_summary` template with a clearer sentence for a specific `confidence_tier`
 
-- New biomedical data pipelines (MalaCards, OpenTargets, DGIdb, etc.)
-- Image-to-KG biomarker mappings (cardiology, dermatology, radiology)
-- Performance: better Cypher generation, smarter caching
-- Frontend: UI polish, accessibility, mobile responsiveness
-- Tests (unit, integration)
+## Larger contributions
 
-### Data
+Open an Issue first. In-scope right now:
 
-- Curated PGx alerts for under-served Indian populations (NE India, tribal communities)
-- Indian clinical trial mappings beyond the 180 currently loaded
-- Validated mechanism paths for under-studied Ayurvedic compounds
+- **Real ESM-2 8M zero-shot swap-in** for `api/structural.py::_esm_proxy_score` (fair-esm; CPU-runnable per PRD §4)
+- **ProteinMPNN inverse-fold** swap-in for `api/gen_hit_design.py` binder track
+- **Real Cypher live-graph** swap-in for `api/gen_hit_design.py::INDIA_SIGNAL_AUTOIMMUNE_TARGETS` (currently curated substrate)
+- **PDF/CSV normalization** parsers for `api/report_reader.py` (one per signed lab partner)
 
-### Domain expertise
-
-- Clinical validation of reasoning paths (we want pharmacologists, geneticists, Ayurvedic experts)
-- Regulatory framework input (CDSCO, FDA, EMA submission requirements)
-
-### Translations
-
-- Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati UI translations
+Out of scope until a wet-lab partnership exists:
+- Boltz-2 real inference (needs GPU)
+- RFdiffusion3 real inference (needs A100)
+- DrugDiff swap-in (model weights not publicly released)
 
 ## Development setup
 
-See [README.md → Getting started](README.md#getting-started).
-
 ```bash
-git clone https://github.com/shailesh2790/bioreason-india.git
-cd bioreason-india
+git clone https://github.com/shailesh2790/petridish.git
+cd petridish
+
+# Backend (Python 3.11+)
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+uvicorn api.reason:app --reload --port 8000
+
+# Frontend (separate terminal, Node 18+)
 npm install
-cp .env.example .env  # add your GROQ_API_KEY
-docker compose up -d  # Neo4j
-uvicorn api.reason:app --reload &
 npm run dev
 ```
 
-## Workflow
+Open http://localhost:3000. Most modules work with an empty `.env`. Neo4j credentials are only needed for the `/reason` and `/repurpose` endpoints.
 
-1. **Fork** the repo
-2. **Branch** off `main` — `git checkout -b feat/short-description` or `fix/short-description`
-3. **Code** with clear commits — present-tense imperative ("Add X", "Fix Y")
-4. **Test** locally — both backend (`pytest` once we add it) and frontend (`npm run build`)
-5. **PR** with description of what & why, screenshots if UI-affecting
+## Adding a new module
+
+Follow the pattern exactly. Don't invent a new one.
+
+1. **`api/<name>.py`** — FastAPI router + curated substrate + envelope helper that emits a `trace_id` via `emit_trace()`
+2. **Register** in `api/reason.py` — one import + one `app.include_router(<name>_router)`
+3. **Next.js proxy** at `src/app/api/<name>/<endpoint>/route.ts` for each FastAPI endpoint
+4. **Page** at `src/app/<name>/page.tsx` using shared primitives from `src/components/ui.tsx`
+5. **Modules registry** — add to `src/app/modules/page.tsx`
+6. **Homepage tile** — add to the autoimmune or adjacent group in `src/app/page.tsx`
 
 ## Code style
 
-### Python (backend)
-
+**Python (backend):**
 - Type hints on all public functions
-- Black formatting (line length 100)
-- Docstrings for non-trivial functions
+- Docstrings for module-level and public-function-level intent
+- No LLM in the routing or audit path — deterministic only
+- Every module response includes the envelope contract (see `ARCHITECTURE.md`)
 
-### TypeScript (frontend)
+**TypeScript (frontend):**
+- No `any` unless narrowing is genuinely impossible — use `unknown` + narrow
+- Prefer shared primitives (`Chip`, `Metric`, `Panel`, `CTA`) over inline styles
+- Route-scoped code in `src/app/<route>/`; reusable in `src/components/`
+- Every page that fetches from a proxy uses `useEffect` with proper cleanup
 
-- No `any` unless absolutely necessary (use `unknown` + narrow)
-- Components in `src/components/` are reusable; pages in `src/app/` are route-scoped
-- Inline styles for design-system tokens, Tailwind utilities for one-offs
+## Workflow
 
-### Cypher (Neo4j)
+1. Fork → branch off `main`: `git checkout -b feat/short-description` or `fix/short-description`
+2. Present-tense imperative commit messages ("Add X", "Fix Y")
+3. Run `npx tsc --noEmit --project tsconfig.json` before pushing (zero TS errors is the merge bar)
+4. PR with description of **why**, not just **what** — screenshots for UI changes
 
-- Always use labeled `MATCH` for index hits: `MATCH (d:Drug {id: $id})` — not `MATCH (d {id: $id})`
-- Parametrise all user input — never string-concatenate
-
-## Pull request checklist
+## PR checklist
 
 - [ ] Branch is up to date with `main`
-- [ ] Code builds cleanly (`npm run build`, `python -m py_compile api/*.py`)
-- [ ] No new ESLint or TypeScript errors
-- [ ] No secrets in committed files (`.env*` is gitignored — keep it that way)
-- [ ] PR description explains the **why**, not just the **what**
+- [ ] Frontend: zero TS errors on `npx tsc --noEmit`
+- [ ] Backend: `python -m py_compile api/*.py` clean
+- [ ] No secrets in committed files (`.env*` is gitignored)
+- [ ] Any new module has a `GET /version` endpoint and follows the envelope contract
+- [ ] Any hypothesis endpoint requires `experimental_include_predictions=true`
+- [ ] PR description explains the **why**
 
 ## What we won't merge
 
-- Code that requires non-public datasets
-- Algorithms with unclear licensing (we're Apache 2.0 — incompatible licenses are a no)
-- Features that hard-code clinical advice for a specific patient (BioReason gives mechanistic intelligence, not prescriptions)
-- Anything that violates DPDP Act, GDPR, or HIPAA principles
+- Anything that removes a disclaimer or safety guardrail
+- LLM calls in the clinical routing or audit path
+- Code that presents a prediction as a fact (schema-quarantine violation)
+- Non-public datasets or hard-coded patient data
+- Features that hard-code clinical prescribing decisions (we ship decision-support, not diagnoses)
+- Algorithms with licenses incompatible with Apache 2.0
+- Vibes. Show the mechanism.
 
-## Reporting security issues
+## Security
 
-**Do not file public issues for security vulnerabilities.**
-
-Email: `rudraa1997@gmail.com` with subject `[BioReason Security]`. We'll respond within 48 hours.
-
-## Code of conduct
-
-By participating you agree to act professionally and respect every contributor regardless of background, expertise level, or geography. Harassment of any kind is grounds for permanent ban.
+Do **not** file public issues for security vulnerabilities. Email `shailesh.tripathi2706@gmail.com` with subject `[PetriDish Security]`. Response within 48 hours.
 
 ## Recognition
 
-All contributors are credited in the repo and (with consent) on the BioReason website. Significant contributors may be invited to the maintainer team.
+All contributors are credited in the repo. Significant contributors get a shout-out on the LinkedIn announcement post + (with consent) named on the `/methods` page.
 
 ## License
 
-By contributing you agree your code will be licensed under [Apache 2.0](LICENSE).
-
----
-
-Thank you for helping build the biomedical infrastructure India deserves.
+By contributing you agree your code is licensed under [Apache 2.0](LICENSE).

@@ -10,3 +10,6 @@ openai>=1.50.0
 python-multipart>=0.0.9
 firebase-admin>=6.5.0
 google-cloud-firestore>=2.18.0
+networkx>=3.2
+numpy>=1.26
+rdkit>=2024.3.1
